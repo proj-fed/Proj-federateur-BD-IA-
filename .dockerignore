@@ -1,0 +1,25 @@
+# Build context is the repository root: send only what the two Dockerfiles copy.
+**/.git
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.coverage
+**/coverage.xml
+**/htmlcov
+**/.env
+**/.env.*
+!**/.env.example
+frontend/node_modules
+frontend/.next
+frontend/tsconfig.tsbuildinfo
+backend/tests
+eval
+docs
+k8s
+notebooks
+data/eval
+data/processed
+data/benchmark_golden.json
