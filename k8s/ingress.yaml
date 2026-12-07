@@ -1,4 +1,5 @@
 # One host: /api/* -> backend, everything else -> frontend (ingress-nginx).
+# TLS terminated at the Ingress (certificate in the vda-tls Secret, e.g. from cert-manager).
 # SSE: proxy buffering off and long read timeouts, or tokens arrive in one block at the end.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -10,8 +11,12 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
     nginx.ingress.kubernetes.io/proxy-body-size: 1m
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts: [vda.example.com]
+      secretName: vda-tls
   rules:
     - host: vda.example.com
       http:
