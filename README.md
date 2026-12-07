@@ -184,9 +184,10 @@ docker compose down                    # stop (data stays in Docker volumes)
 | Service | Image | Address | Role |
 |---|---|---|---|
 | `qdrant` | `qdrant/qdrant:v1.20.0` | http://localhost:6333 (dashboard: `/dashboard`), gRPC 6334 | Vector database |
-| `redis` *(profile `cache`)* | `redis/redis-stack-server:7.4.0-v3` | localhost:6379 | Semantic cache |
+| `db` | `postgres:16` | localhost:5433 (5432 is often taken on the host) | Sessions, questions, cited chunks, audit log |
+| `redis` *(profile `cache`)* | `redis/redis-stack-server:7.4.0-v3` | localhost:6380 | Semantic cache |
 
-Ports are bound to `127.0.0.1` only, and data persists in named Docker volumes.
+Ports are bound to `127.0.0.1` only, services share the private network `backend-net`, and data persists in the named volumes `qdrant_data` and `postgres_data`.
 
 ---
 
