@@ -1,0 +1,19 @@
+[
+  {"id": "q1",  "language": "en", "type": "manual", "question": "How do I check the engine oil level?",
+   "source": "2017-F-150-Owners-Manual-English.pdf", "pages": [325]},
+  {"id": "q2",  "language": "en", "type": "manual", "question": "How do I jump-start the vehicle?",
+   "source": "2017-F-150-Owners-Manual-English.pdf", "pages": [298, 299]},
+  {"id": "q3",  "language": "en", "type": "manual", "question": "How do I change a flat tire?",
+   "source": "2017-F-150-Owners-Manual-English.pdf", "pages": [379, 380]},
+  {"id": "q4",  "language": "en", "type": "manual", "question": "What does the battery warning light mean?",
+   "source": "2017-F-150-Owners-Manual-English.pdf", "pages": [132]},
+  {"id": "q5",  "language": "fr", "type": "manual", "question": "Comment vérifier le niveau d'huile moteur ?",
+   "source": "2017-F-150-Owners-Manual-French.pdf", "pages": [371, 372]},
+  {"id": "q6",  "language": "fr", "type": "manual", "question": "Comment démarrer le véhicule avec des câbles de démarrage ?",
+   "source": "2017-F-150-Owners-Manual-French.pdf", "pages": [292, 341]},
+  {"id": "q7",  "language": "fr", "type": "manual", "question": "Que signifie le témoin de la batterie ?",
+   "source": "2017-F-150-Owners-Manual-French.pdf", "pages": [145]},
+  {"id": "q8",  "language": "en", "type": "obd", "question": "What does P0420 mean?", "code": "P0420"},
+  {"id": "q9",  "language": "en", "type": "obd", "question": "Which code indicates a crankshaft position sensor A circuit low input?", "code": "P0337"},
+  {"id": "q10", "language": "en", "type": "obd", "question": "My engine light is on and the scanner shows P0171", "code": "P0171"}
+]
