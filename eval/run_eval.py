@@ -69,7 +69,7 @@ def mean(values) -> float | None:
 async def run_question(q: dict) -> dict:
     lang = resolve_language(q["question"], q["language"])
     # ranking before rerank (hybrid RRF order), for the before/after comparison
-    hybrid = await asyncio.to_thread(retrieval.hybrid_search, q["question"], lang)
+    hybrid = await retrieval.hybrid_search(q["question"], lang)
     row = {"id": q["id"], "question": q["question"], "language": q["language"],
            "category": q["category"], "expect_refusal": q["expect_refusal"],
            "reference_answer": q["reference_answer"],

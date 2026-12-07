@@ -44,13 +44,14 @@ async def run(question: str, language: str, sources_only: bool, full: bool,
         from app.services.language import resolve_language
         st = get_settings()
         lang = resolve_language(question, language)
-        hybrid = await asyncio.to_thread(retrieval.hybrid_search, question, lang, st.fetch_k)
+        hybrid = await retrieval.hybrid_search(question, lang, st.fetch_k)
         order = [c.chunk_id for c in hybrid]
-        print(f"\n{BOLD}BEFORE rerank: hybrid search (dense + BM25, RRF fusion), top 8 of "
+        print(f"\n{BOLD}BEFORE rerank: hybrid search (dense top-20 + BM25 top-20, RRF k=60), top 8 of "
               f"{len(hybrid)}{RESET}")
         for i, c in enumerate(hybrid[:8], 1):
             where = f"p.{c.page}" if c.page else c.chunk_id
-            print(f"  #{i}  rrf={c.fusion_score:.4f}  {c.source} {where}  "
+            cos = "  -  " if c.dense_score is None else f"{c.dense_score:.2f}"
+            print(f"  #{i}  rrf={c.fusion_score:.4f} cos={cos}  {c.source} {where}  "
                   f"{DIM}{c.text[:70].replace(chr(10), ' ')}{RESET}")
         ranked = await asyncio.to_thread(retrieval.rerank, question, list(hybrid))
         kept = retrieval.apply_cutoff(ranked, st.rerank_margin, st.top_k)
@@ -66,7 +67,7 @@ async def run(question: str, language: str, sources_only: bool, full: bool,
     if sources_only:
         from app.services.language import resolve_language
         lang = resolve_language(question, language)
-        selected, _ = await asyncio.to_thread(retrieval.retrieve, question, lang)
+        selected, _ = await retrieval.retrieve(question, lang)
         from app.services.rag_engine import _to_source
         print_sources(SourcesEvent(language=lang, sources=[_to_source(i, c) for i, c in
                                                             enumerate(selected, 1)]), full)

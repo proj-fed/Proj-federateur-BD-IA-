@@ -3,6 +3,7 @@
 The detected language selects the BM25 analyzer used for the query (English or French
 stemming) and the language the answer is written in.
 """
+
 from __future__ import annotations
 
 import re
@@ -16,11 +17,59 @@ DEFAULT = "en"
 NAMES = {"en": "English", "fr": "French"}
 
 _FR_ACCENTS = re.compile(r"[éèêëàâùûçôîïœ]", re.IGNORECASE)
-_FR_HINTS = {"le", "la", "les", "des", "du", "un", "une", "que", "quoi", "est", "sont", "comment",
-             "pour", "dans", "sur", "mon", "ma", "mes", "avec", "quel", "quelle", "quels",
-             "signifie", "faut", "dois", "je", "il", "pourquoi", "voiture", "véhicule"}
-_EN_HINTS = {"the", "what", "how", "does", "do", "is", "my", "should", "when", "why", "which",
-             "mean", "means", "i", "of", "a", "an", "to", "on"}
+_FR_HINTS = {
+    "le",
+    "la",
+    "les",
+    "des",
+    "du",
+    "un",
+    "une",
+    "que",
+    "quoi",
+    "est",
+    "sont",
+    "comment",
+    "pour",
+    "dans",
+    "sur",
+    "mon",
+    "ma",
+    "mes",
+    "avec",
+    "quel",
+    "quelle",
+    "quels",
+    "signifie",
+    "faut",
+    "dois",
+    "je",
+    "il",
+    "pourquoi",
+    "voiture",
+    "véhicule",
+}
+_EN_HINTS = {
+    "the",
+    "what",
+    "how",
+    "does",
+    "do",
+    "is",
+    "my",
+    "should",
+    "when",
+    "why",
+    "which",
+    "mean",
+    "means",
+    "i",
+    "of",
+    "a",
+    "an",
+    "to",
+    "on",
+}
 
 
 def detect_language(text: str) -> str:

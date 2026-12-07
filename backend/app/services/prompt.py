@@ -1,4 +1,5 @@
 """Grounded prompt: rules in the system message, documents and question fenced as data."""
+
 from __future__ import annotations
 
 import re
@@ -56,9 +57,12 @@ def build_messages(question: str, chunks: list[Chunk], language: str) -> list[tu
     """(role, content) messages for a LangChain chat model."""
     name = NAMES.get(language, "English")
     system = SYSTEM_PROMPT.format(refusal=REFUSAL.get(language, REFUSAL["en"]), language=name)
-    user = USER_PROMPT.format(documents=format_documents(chunks),
-                              question=strip_fences(question), language=name,
-                              example=chunks[0].citation if chunks else "(file, p.N)")
+    user = USER_PROMPT.format(
+        documents=format_documents(chunks),
+        question=strip_fences(question),
+        language=name,
+        example=chunks[0].citation if chunks else "(file, p.N)",
+    )
     return [("system", system), ("human", user)]
 
 
