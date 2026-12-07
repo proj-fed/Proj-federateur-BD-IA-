@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
@@ -52,10 +54,26 @@ def detect_language(path: Path) -> str:
     return "fr" if "french" in name or "francais" in name else "en"
 
 
+INGESTED_AT = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def doc_meta(path: Path, title: str | None = None) -> dict:
+    """Document-level provenance shown in the UI source drawer (title, SHA-256, ingestion date)."""
+    return {
+        "doc_id": path.stem,
+        "source": path.name,
+        "doc_title": (title or path.stem.replace("-", " ")).strip(),
+        "doc_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "ingested_at": INGESTED_AT,
+    }
+
+
 def load_pdf(path: Path) -> Iterator[Record]:
     """One record per page. Empty pages are skipped."""
     reader = PdfReader(str(path))
     lang = detect_language(path)
+    info = reader.metadata
+    doc = doc_meta(path, info.title if info and info.title else None)
     for i, page in enumerate(reader.pages, start=1):
         text = normalize(page.extract_text() or "")
         if not text:
@@ -63,10 +81,10 @@ def load_pdf(path: Path) -> Iterator[Record]:
         yield {
             "text": text,
             "metadata": {
-                "doc_id": path.stem,
-                "source": path.name,
+                **doc,
                 "page": i,
                 "doc_type": "manual",
+                "category": "manual",
                 "language": lang,
             },
         }
@@ -77,15 +95,16 @@ def load_codes(path: Path) -> Iterator[Record]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if isinstance(data, dict):                      # tolerate {"codes": [...]}
         data = next(v for v in data.values() if isinstance(v, list))
+    doc = doc_meta(path, "OBD-II diagnostic trouble codes")
     for item in data:
         code, desc = item["code"].strip(), item["description"].strip()
         yield {
             "text": f"{code}: {desc}",
             "metadata": {
-                "doc_id": path.stem,
-                "source": path.name,
+                **doc,
                 "page": None,
                 "doc_type": "obd_code",
+                "category": "obd_code",
                 "language": "en",
                 "chunk_id": code,
             },
@@ -127,7 +146,7 @@ def chunk_recursive(records, size: int, overlap: int) -> Iterator[Record]:
     )
     for r in records:
         m = r["metadata"]
-        if m["doc_type"] != "manual":          # OBD codes pass through untouched
+        if m["doc_type"] != "manual" or m.get("chunk_kind"):  # OBD codes, table rows: as is
             yield r
             continue
         for n, piece in enumerate(splitter.split_text(r["text"])):
@@ -143,7 +162,7 @@ def chunk_semantic(records, max_tokens: int = 512, percentile: float = 20.0) -> 
     model = get_model()
     for r in records:
         m = r["metadata"]
-        if m["doc_type"] != "manual":
+        if m["doc_type"] != "manual" or m.get("chunk_kind"):
             yield r
             continue
         sents = [s.strip() for s in _SENT.split(r["text"]) if s.strip()]
@@ -164,6 +183,48 @@ def chunk_semantic(records, max_tokens: int = 512, percentile: float = 20.0) -> 
         yield _with_chunk_id(m, n, " ".join(group))
 
 
+# Table-aware pass. The maintenance schedule is a table that pypdf flattens into one long
+# run of text, so the row "Replace engine air filter | Every 30000 miles" ends up inside a
+# 900-character chunk that mixes a dozen items, and the cross-encoder scores it low. On pages
+# that look like a schedule (2+ interval cells) we also emit one small chunk per row: the
+# interval line with its neighbours, prefixed by the page's section heading.
+_INTERVAL = re.compile(r"\b(every|at|tous les|\u00e0)\s*\d[\d ,]*\s*(miles|mi|km)\b", re.I)
+_PAGE_FOOTER = re.compile(r"^\d+$|F-150 \(TFC\)")
+
+
+def _anchor(lines: list[str], i: int) -> bool:
+    """True when an interval cell starts on line i (cells can wrap: "Every" / "96 000 km")."""
+    m = _INTERVAL.search(" ".join(lines[i:i + 2]))
+    return bool(m) and m.start() < len(lines[i])
+
+
+def table_rows(text: str, before: int = 1, after: int = 3) -> list[str]:
+    lines = [ln.strip().replace("T ous les", "Tous les") for ln in text.splitlines() if ln.strip()]
+    if len(_INTERVAL.findall(" ".join(lines))) < 2:
+        return []
+    body = [ln for ln in lines if not _PAGE_FOOTER.search(ln)]
+    heading = body[-1] if body else ""
+    rows: list[str] = []
+    for i in range(len(body) - 1):
+        if _anchor(body, i):
+            row = " ".join(body[max(0, i - before): i + after + 1])
+            if row not in rows:
+                rows.append(row)
+    return [f"{heading}: {row}" for row in rows]
+
+
+def add_table_rows(records) -> Iterator[Record]:
+    """Pass every page through; after a schedule page, add one record per table row."""
+    for r in records:
+        yield r
+        m = r["metadata"]
+        if m["doc_type"] != "manual":
+            continue
+        for n, row in enumerate(table_rows(r["text"])):
+            yield {"text": row, "metadata": {**m, "chunk_id": f"{m['doc_id']}_p{m['page']}_t{n}",
+                                             "chunk_kind": "table_row"}}
+
+
 def limit_pages(records, max_page: int | None):
     for r in records:
         p = r["metadata"]["page"]
@@ -173,6 +234,8 @@ def limit_pages(records, max_page: int | None):
 
 def build_chunks(args) -> Iterator[Record]:
     recs = limit_pages(load_corpus(), args.limit_pages)
+    if args.table_aware:
+        recs = add_table_rows(recs)
     if args.strategy == "recursive":
         return chunk_recursive(recs, args.chunk_size, args.overlap)
     return chunk_semantic(recs, max_tokens=args.chunk_size)
@@ -198,7 +261,7 @@ def ensure_collection(client: QdrantClient, name: str, recreate: bool) -> None:
             size=get_model().get_sentence_embedding_dimension(), distance=models.Distance.COSINE)},
         sparse_vectors_config={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
     )
-    for field in ("language", "doc_type", "source", "chunk_id"):
+    for field in ("language", "doc_type", "category", "source", "chunk_id", "doc_id"):
         client.create_payload_index(name, field, models.PayloadSchemaType.KEYWORD)
     client.create_payload_index(name, "page", models.PayloadSchemaType.INTEGER)
 
@@ -260,6 +323,8 @@ def main() -> None:
     ap.add_argument("--collection", default="manuals_512")
     ap.add_argument("--recreate", action="store_true", help="drop and recreate the collection")
     ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--no-table-aware", dest="table_aware", action="store_false",
+                    help="skip the extra per-row chunks on maintenance-schedule pages")
     args = ap.parse_args()
 
     if args.inspect:
