@@ -216,13 +216,52 @@ Ports are bound to `127.0.0.1` only, and data persists in named Docker volumes.
 - [x] Product vision and initial architecture
 - [x] Argued vector database choice
 - [x] Docker Compose environment (Qdrant + Redis)
-- [ ] Ingestion: loaders, semantic chunking, dense + sparse embeddings into Qdrant
-- [ ] Hybrid retrieval + cross-encoder reranker
-- [ ] Async FastAPI API (Pydantic v2) with SSE streaming
+- [x] Ingestion: loaders, chunking, dense + sparse (BM25) embeddings into Qdrant (`scripts/ingest.py`)
+- [x] Hybrid retrieval (RRF) + cross-encoder reranker + relevance cutoff (`app/services/retrieval.py`)
+- [x] Consolidated RAG engine `query_rag()` streaming typed events (`app/services/rag_engine.py`)
+- [x] Golden dataset: 15 verified questions (`data/benchmark_golden.json`)
+- [x] Async FastAPI API (Pydantic v2) with SSE streaming, Swagger, 28 tests
+- [ ] Ragas evaluation report (`docs/eval/ragas_report.md`)
+- [ ] PostgreSQL persistence of sessions and cited chunks
 - [ ] Web UI with streamed answers and cited chunks
 - [ ] CI/CD: GitHub Actions (ruff + pytest)
 - [ ] Ragas evaluation logged to Langfuse
 - [ ] Redis semantic cache
+
+---
+
+## 10. Run the assistant (API)
+
+```bash
+pip install -r requirements.txt
+docker compose up -d                                   # Qdrant
+python scripts/ingest.py --chunk-size 256 --overlap 32 --collection manuals_256 --recreate
+python -m uvicorn app.main:app --port 8000             # Swagger: http://localhost:8000/docs
+curl -N -X POST localhost:8000/api/v1/chat/stream -H "Content-Type: application/json" --data @scripts/demo/p0420.json
+python scripts/ask.py "What does P0420 mean?"          # same engine, streamed in the terminal
+python -m pytest                                       # 28 tests, LLM and Qdrant mocked
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Qdrant (point count) and Ollama status |
+| POST | `/api/v1/chat/stream` | SSE stream: `sources`, `token`..., `done` / `error` |
+| POST | `/api/v1/chat/sync` | Full answer as one JSON `QueryResponse` |
+| GET | `/api/v1/history?limit=10&offset=0` | Paginated query history |
+
+Session notes and demo scripts (French): [`docs/seances/`](docs/seances/).
+
+---
+
+## 11. Team responsibility matrix
+
+| Member | Main role | Responsibilities |
+|---|---|---|
+| **Mohamed Ben Maaouia** | Project lead, RAG engine & evaluation | Framing, backlog, corpus validation, RAG engine (rerank, prompt, refusal), golden dataset, Ragas evaluation |
+| **Youssef Fazzeni** | Data engineering & retrieval | Loaders, chunking, dense + BM25 embeddings, Qdrant ingestion, hybrid search, chunking benchmark |
+| **Mohamed Yassine Skik** | API, frontend & DevOps | FastAPI backend, SSE, PostgreSQL persistence, Next.js frontend, CI/CD, Docker production |
+
+All members review each other's pull requests; `main` only receives reviewed, tested code.
 
 ---
 
