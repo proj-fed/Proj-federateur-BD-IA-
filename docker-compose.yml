@@ -1,6 +1,6 @@
 # Local infrastructure for the Vehicle Diagnostics & Maintenance Assistant.
 #
-#   docker compose up -d                   # vector database (Qdrant)
+#   docker compose up -d                   # Qdrant (vectors) + PostgreSQL (sessions, history)
 #   docker compose --profile cache up -d   # + Redis semantic cache
 #   docker compose down                    # stop (data is kept in volumes)
 #
@@ -24,6 +24,24 @@ services:
       timeout: 3s
       retries: 5
 
+  postgres:
+    image: postgres:16
+    container_name: vda-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5433:5432"   # 5433 on the host: 5432 is often taken by a local PostgreSQL
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vda}
+      POSTGRES_USER: ${POSTGRES_USER:-vda}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vda_dev_password}   # dev only; prod: .env / secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   redis:
     image: redis/redis-stack-server:7.4.0-v3   # Redis + vector search, for the semantic cache
     container_name: vda-redis
@@ -41,4 +59,5 @@ services:
 
 volumes:
   qdrant_storage:
+  postgres_data:
   redis_data:

@@ -41,6 +41,15 @@ class Settings(BaseSettings):
     num_ctx: int = 4096
     llm_timeout_s: int = 120
 
+    # persistence (PostgreSQL 16 from docker-compose, async driver asyncpg)
+    database_url: str = "postgresql+asyncpg://vda:vda_dev_password@127.0.0.1:5433/vda"
+
+    # browser origins allowed by CORS (the Next.js frontend)
+    cors_origins: list[str] = ["http://localhost:3000"]
+
+    # POST /api/v1/ingest requires the header X-API-Key with this value when it is set
+    ingest_api_key: Optional[str] = None
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

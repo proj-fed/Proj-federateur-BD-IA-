@@ -1,0 +1,17 @@
+# Backend runtime (API + RAG engine). torch is installed first, CPU build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+sqlalchemy[asyncio]>=2.0.30
+asyncpg>=0.29
+httpx>=0.27
+langdetect>=1.0.9
+langchain-core>=0.3
+langchain-ollama>=0.2
+qdrant-client>=1.12
+fastembed>=0.4
+sentence-transformers>=3.0
+pypdf>=4.0
+python-dotenv>=1.0

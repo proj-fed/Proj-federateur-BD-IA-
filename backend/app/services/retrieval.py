@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass
-from functools import lru_cache
+from functools import cache, lru_cache
 from typing import Optional
 
 from qdrant_client import QdrantClient, models
@@ -41,6 +41,11 @@ class Chunk:
     chunk_id: str
     fusion_score: float = 0.0
     rerank_score: Optional[float] = None
+
+    @property
+    def score(self) -> float:
+        """Cross-encoder score, -inf before reranking."""
+        return self.rerank_score if self.rerank_score is not None else float("-inf")
 
     @property
     def citation(self) -> str:
@@ -65,7 +70,7 @@ def get_dense_model():
     return SentenceTransformer(get_settings().embedding_model, device="cpu")
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_sparse_model(language: str):
     from fastembed import SparseTextEmbedding
     return SparseTextEmbedding(get_settings().sparse_model,
@@ -137,9 +142,9 @@ def rerank(query: str, chunks: list[Chunk]) -> list[Chunk]:
         return []
     scores = get_reranker().predict([(query, c.text) for c in chunks],
                                     batch_size=16, show_progress_bar=False)
-    for c, sc in zip(chunks, scores):
+    for c, sc in zip(chunks, scores, strict=True):
         c.rerank_score = float(sc)
-    return sorted(chunks, key=lambda c: c.rerank_score, reverse=True)
+    return sorted(chunks, key=lambda c: c.score, reverse=True)
 
 
 def apply_cutoff(ranked: list[Chunk], margin: Optional[float], top_k: int) -> list[Chunk]:
@@ -150,8 +155,8 @@ def apply_cutoff(ranked: list[Chunk], margin: Optional[float], top_k: int) -> li
     if not ranked:
         return []
     if margin is not None:
-        floor = ranked[0].rerank_score - margin
-        ranked = [c for c in ranked if c.rerank_score >= floor]
+        floor = ranked[0].score - margin
+        ranked = [c for c in ranked if c.score >= floor]
     return ranked[:top_k]
 
 

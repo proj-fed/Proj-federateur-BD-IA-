@@ -27,8 +27,7 @@ from functools import lru_cache
 from typing import Any, Optional
 
 from app.core.config import get_settings
-from app.schemas import (DoneEvent, ErrorEvent, Latency, RagEvent, SourceChunk, SourcesEvent,
-                         TokenEvent)
+from app.schemas import DoneEvent, ErrorEvent, Latency, RagEvent, SourceChunk, SourcesEvent, TokenEvent
 from app.services import retrieval
 from app.services.language import resolve_language
 from app.services.prompt import REFUSAL, build_messages, cited_chunk_ids, is_refusal
@@ -51,14 +50,14 @@ def _ms(start: float) -> float:
 def _to_source(rank: int, c: Chunk) -> SourceChunk:
     return SourceChunk(rank=rank, chunk_id=c.chunk_id, text=c.text, source=c.source,
                        page=c.page, doc_type=c.doc_type, language=c.language,
-                       rerank_score=round(c.rerank_score, 4))
+                       rerank_score=round(c.score, 4))
 
 
 def nothing_relevant(selected: list[Chunk], min_score: Optional[float]) -> bool:
     """True when the engine must refuse without calling the LLM."""
     if not selected:
         return True
-    return min_score is not None and selected[0].rerank_score < min_score
+    return min_score is not None and selected[0].score < min_score
 
 
 async def query_rag(query: str, language: str = "auto", *,
