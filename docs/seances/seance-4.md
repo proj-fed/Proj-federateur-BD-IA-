@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Moteur RAG consolidé : `app/services/rag_engine.py` exportant `async query_rag(query) -> AsyncGenerator` | ✅ | `backend/app/services/rag_engine.py` |
 | 2 | Golden dataset : `data/benchmark_golden.json`, 15 questions, contextes, réponses de référence | ✅ vérifié par script | `data/benchmark_golden.json`, `scripts/verify_golden.py` |
-| 3 | Rapport d'évaluation Ragas archivé | ⏳ en cours (exécution longue, voir §5) | `eval/`, `docs/eval/` |
+| 3 | Rapport d'évaluation Ragas archivé | ✅ (voir §5) | `eval/`, `docs/eval/` |
 | 4 | API FastAPI + DTOs Pydantic v2 + streaming SSE + Swagger | ✅ | `backend/app/main.py`, `backend/app/api/routes.py`, `backend/app/schemas.py` |
 
 ## 2. Architecture du code
@@ -124,4 +124,4 @@ Le golden dataset (15 questions : 3 codes OBD, 3 intervalles d'entretien, 3 proc
 ```bash
 python scripts/verify_golden.py --collection manuals_256   # "All checks passed."
 ```
-L'exécution Ragas complète (juge `qwen2.5:14b` distinct du générateur, 15 questions) prend 1 à 2 h sur ce poste ; elle est lancée après l'audit et ses résultats bruts seront archivés dans `eval/results/` avec le rapport `docs/eval/ragas_report.md`.
+L'exécution Ragas complète (juge `qwen2.5:14b` distinct du générateur, 15 questions) prend 1 à 2 h sur ce poste. Résultats bruts : `eval/results/run_20261207_200137.json` ; rapport : `docs/eval/ragas_report.md`. Faithfulness 0,689 (cible 0,85 non atteinte), Answer relevancy 0,876, Context precision 0,808, Context recall 0,846, Recall@6 92 %, MRR 0,821. Analyse détaillée dans `docs/seances/seance-3.md` §3 et `templates/fiche_evaluation_ia.md`.

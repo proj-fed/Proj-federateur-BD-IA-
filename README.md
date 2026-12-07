@@ -220,6 +220,7 @@ Ports are bound to `127.0.0.1` only, services share the private network `backend
 │   ├── benchmark_golden.json       15 verified questions (ground_truth, ground_truth_contexts)
 │   └── raw/                        corpus: manuals (PDF, EN + FR), obd_codes.json, data card
 ├── eval/                           run_eval.py (golden + Ragas), make_report.py, redteam.json, run_redteam.py
+├── templates/                      fiche_evaluation_ia.md (filled evaluation sheet)
 ├── scripts/                        ingest.py, ask.py, verify_golden.py, benchmarks
 └── docs/                           seances/ (French session notes and demo scripts), eval/, benchmarks
 ```
@@ -243,7 +244,7 @@ Ports are bound to `127.0.0.1` only, services share the private network `backend
 - [x] Next.js UI: streamed answers, Stop, citation badges and drawer, telemetry, feedback
 - [x] Tests (pytest, coverage >= 80 %), ruff, mypy, GitHub Actions CI
 - [x] Production: multi-stage Dockerfiles, `docker-compose.prod.yml`, Kubernetes manifests
-- [x] Ragas evaluation report (`docs/eval/ragas_report.md`)
+- [x] Ragas evaluation report (`docs/eval/ragas_report.md`) and evaluation sheet (`templates/fiche_evaluation_ia.md`): Recall@6 92 %, answer relevancy 0.88; faithfulness 0.69, below the 0.85 target
 
 ---
 
