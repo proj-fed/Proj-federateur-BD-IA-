@@ -57,12 +57,26 @@ def detect_language(path: Path) -> str:
 INGESTED_AT = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+_PLACEHOLDER_TITLES = {"", "untitled", "document", "microsoft word"}
+
+
+def readable_title(stem: str) -> str:
+    """'2017-F-150-Owners-Manual-English' -> "2017 F-150 Owner's Manual (English)"."""
+    m = re.match(r"(\d{4})-(.+?)-Owners-Manual-(\w+)$", stem)
+    if m:
+        return f"{m.group(1)} {m.group(2)} Owner's Manual ({m.group(3)})"
+    return stem.replace("-", " ")
+
+
 def doc_meta(path: Path, title: str | None = None) -> dict:
     """Document-level provenance shown in the UI source drawer (title, SHA-256, ingestion date)."""
+    # PDF metadata titles are often placeholders ("Untitled"): fall back to the file name
+    if not title or title.strip().lower() in _PLACEHOLDER_TITLES:
+        title = readable_title(path.stem)
     return {
         "doc_id": path.stem,
         "source": path.name,
-        "doc_title": (title or path.stem.replace("-", " ")).strip(),
+        "doc_title": title.strip(),
         "doc_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "ingested_at": INGESTED_AT,
     }
