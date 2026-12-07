@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-fade-in: fade-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ---- answer text ------------------------------------------------------- */
+.prose-chat { line-height: 1.65; color: rgb(30 41 59); }
+.prose-chat p { margin: 0.4rem 0; }
+.prose-chat ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-chat ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-chat li { margin: 0.15rem 0; }
+.prose-chat strong { font-weight: 600; }
+.prose-chat table { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.8rem; }
+.prose-chat th, .prose-chat td { border: 1px solid rgb(203 213 225); padding: 0.25rem 0.5rem; }
+.prose-chat code { font-family: var(--font-geist-mono), monospace; font-size: 0.8em; }
+.prose-chat :not(pre) > code { background: rgb(241 245 249); border-radius: 0.25rem; padding: 0.1rem 0.3rem; }
+.prose-chat pre { border-radius: 0.5rem; margin: 0.5rem 0; overflow-x: auto; }
+.prose-chat pre code.hljs { padding: 0.75rem 1rem; display: block; }
+@media (prefers-color-scheme: dark) {
+  .prose-chat { color: rgb(226 232 240); }
+  .prose-chat :not(pre) > code { background: rgb(30 41 59); }
+  .prose-chat th, .prose-chat td { border-color: rgb(51 65 85); }
+}
+
+/* blinking cursor at the end of the answer while tokens arrive */
+.answer.is-streaming > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: rgb(14 165 233);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+/* citation badges [1] [2] */
+.citation-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  margin: 0 0.1rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: text-top;
+  color: rgb(3 105 161);
+  background: rgb(224 242 254);
+  border: 1px solid rgb(186 230 253);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.citation-badge:hover { transform: translateY(-1px); background: rgb(186 230 253); }
+.citation-badge--active { color: white; background: rgb(2 132 199); border-color: rgb(2 132 199); }
+
+/* "typing" dots while searching */
+.typing-dots { display: inline-flex; gap: 3px; }
+.typing-dots span {
+  width: 6px; height: 6px; border-radius: 9999px; background: rgb(148 163 184);
+  animation: dot 1.2s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
