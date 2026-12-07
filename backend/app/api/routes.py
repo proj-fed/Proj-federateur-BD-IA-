@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Annotated, Optional
 
 import httpx
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -99,6 +99,26 @@ async def health_payload() -> HealthResponse:
 )
 async def health() -> HealthResponse:
     return await health_payload()
+
+
+@health_router.get("/health/live", summary="Liveness probe: the process answers")
+async def live() -> dict[str, str]:
+    return {"status": "alive"}
+
+
+@health_router.get(
+    "/health/ready",
+    response_model=HealthResponse,
+    summary="Readiness probe: 200 when Qdrant and PostgreSQL answer, 503 otherwise",
+    responses={503: {"model": HealthResponse}},
+)
+async def ready(response: Response) -> HealthResponse:
+    # Ollama is reported but not required: without it the pod still serves refusals, history
+    # and sources, and taking every replica out of the Service would not bring the LLM back.
+    payload = await health_payload()
+    if not (payload.qdrant.startswith("ok") and payload.postgres.startswith("ok")):
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    return payload
 
 
 @router.get(

@@ -373,3 +373,22 @@ async def test_documents_serves_corpus_files_only(client, monkeypatch, tmp_path)
     assert r.content.startswith(b"%PDF")
     assert (await client.get("/api/v1/documents/..%2F..%2F.env")).status_code == 404
     assert (await client.get("/api/v1/documents/secret.pdf")).status_code == 404
+
+
+async def test_liveness_and_readiness_probes(client, monkeypatch):
+    async def ok():
+        return "ok (10 points)"
+
+    async def down():
+        return "down (ConnectError)"
+
+    assert (await client.get("/health/live")).json() == {"status": "alive"}
+
+    monkeypatch.setattr(routes, "_check_qdrant", ok)
+    monkeypatch.setattr(routes, "_check_ollama", down)
+    r = await client.get("/health/ready")
+    assert r.status_code == 200  # Ollama down does not make the pod unready
+    assert r.json()["status"] == "degraded"
+
+    monkeypatch.setattr(routes, "_check_qdrant", down)
+    assert (await client.get("/health/ready")).status_code == 503
