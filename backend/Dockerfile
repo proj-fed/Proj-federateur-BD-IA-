@@ -11,9 +11,12 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY backend/requirements.txt .
-# CPU build of torch first (the default wheel bundles CUDA: +2 GB), then the rest
-RUN pip install --no-cache-dir --prefix=/install torch --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir --prefix=/install -r requirements.txt
+# One resolution with the CPU wheel index added: torch "x.y.z+cpu" ranks above the PyPI
+# "x.y.z" (CUDA, +2 GB with triton/nvidia-*), so the CPU build is chosen. Two separate pip
+# calls would not work: the second one does not see /install and pulls the CUDA torch.
+RUN pip install --no-cache-dir --prefix=/install \
+      --extra-index-url https://download.pytorch.org/whl/cpu \
+      torch -r requirements.txt
 
 # ---------------------------------------------------------------- 2. models
 # Baked into the image: a new pod (HPA scale-up) is ready without downloading 1 GB.
