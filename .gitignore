@@ -10,6 +10,10 @@ __pycache__/
 venv/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
 *.egg-info/
 
 # Local vector store / cache data (Docker volumes live outside the repo)
