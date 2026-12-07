@@ -198,7 +198,7 @@ def ensure_collection(client: QdrantClient, name: str, recreate: bool) -> None:
             size=get_model().get_sentence_embedding_dimension(), distance=models.Distance.COSINE)},
         sparse_vectors_config={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
     )
-    for field in ("language", "doc_type", "source"):
+    for field in ("language", "doc_type", "source", "chunk_id"):
         client.create_payload_index(name, field, models.PayloadSchemaType.KEYWORD)
     client.create_payload_index(name, "page", models.PayloadSchemaType.INTEGER)
 
@@ -231,15 +231,23 @@ def ingest(args) -> None:
     ensure_collection(client, args.collection, args.recreate)
     get_model().max_seq_length = 512
     batch: list[Record] = []
+    n_chunks = 0
     for c in tqdm(build_chunks(args), desc="chunks"):
         batch.append(c)
+        n_chunks += 1
         if len(batch) >= args.batch_size:
             client.upsert(args.collection, embed_batch(batch), wait=True)
             batch = []
     if batch:
         client.upsert(args.collection, embed_batch(batch), wait=True)
     n = client.count(args.collection, exact=True).count
-    print(f"\nCollection '{args.collection}': {n} points")
+    print(f"\nCollection '{args.collection}': {n} points for {n_chunks} chunks")
+    # Point ids are uuid5(source|chunk_id): re-running the same configuration overwrites the
+    # same points (idempotent). A different count means points left over from another chunking
+    # configuration (or duplicates): fail loudly instead of searching a polluted collection.
+    if n != n_chunks:
+        raise SystemExit(f"ERROR: {n} points != {n_chunks} chunks. "
+                         f"Re-run with --recreate to rebuild '{args.collection}' from scratch.")
 
 
 def main() -> None:
