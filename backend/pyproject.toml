@@ -38,4 +38,5 @@ show_missing = true
 skip_empty = true
 
 [tool.ruff.lint.per-file-ignores]
-"app/services/prompt.py" = ["E501"]   # prompt text, one instruction per line
+"app/services/prompt.py" = ["E501"]       # prompt text, one instruction per line
+"app/services/guardrails.py" = ["E501"]   # one regular expression per line

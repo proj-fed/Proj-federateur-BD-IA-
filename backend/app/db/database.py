@@ -5,6 +5,7 @@ through the `get_db` dependency; the SSE stream opens its own short session afte
 complete (a request-scoped session cannot outlive the start of a streaming response).
 Tests call `init_engine("sqlite+aiosqlite://")` to run on an in-memory database.
 """
+
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator
@@ -53,6 +54,7 @@ def session_factory() -> async_sessionmaker[AsyncSession]:
 
 async def create_tables() -> None:
     from app.db import models  # noqa: F401  (registers the tables on Base.metadata)
+
     async with get_engine().begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
