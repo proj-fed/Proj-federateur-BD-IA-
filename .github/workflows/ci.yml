@@ -1,5 +1,7 @@
 name: CI
 
+# lint -> typecheck -> tests (backend, frontend) -> Docker build, on every push to main and PR
+
 on:
   push:
     branches: [main]
@@ -37,12 +39,14 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - name: Lint (ruff)
-        run: ruff check app tests
+      - name: Lint (ruff check + ruff format --check)
+        run: |
+          ruff check .
+          ruff format --check .
       - name: Type check (mypy)
         run: mypy
       - name: Tests + coverage (>= 80 %)
-        run: pytest --cov --cov-report=term-missing --cov-report=xml
+        run: pytest -v --cov --cov-report=term-missing --cov-report=xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -69,3 +73,36 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
+
+  docker:
+    name: Docker images build (backend, frontend)
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build backend image (multi-stage, non-root)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          tags: vda-backend:ci
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Build frontend image (Next.js standalone)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: frontend/Dockerfile
+          push: false
+          tags: vda-frontend:ci
+          build-args: NEXT_PUBLIC_API_URL=http://localhost:8000
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+      - name: Validate Kubernetes manifests
+        run: kubectl kustomize k8s > /dev/null
+      - name: Validate docker-compose files
+        run: |
+          docker compose -f docker-compose.yml config -q
+          POSTGRES_PASSWORD=ci docker compose -f docker-compose.prod.yml config -q
