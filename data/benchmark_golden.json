@@ -1,0 +1,193 @@
+{
+  "name": "Vehicle Diagnostics & Maintenance Assistant - golden benchmark",
+  "version": "1.0",
+  "description": "15 reference questions (EN + FR) with the corpus passages that answer them and a reference answer. Contexts are copied verbatim from the corpus (PDF text extracted with pypdf, whitespace collapsed; OBD-II rows from obd_codes.json) and are checked by scripts/verify_golden.py. 'anchors' are short substrings of a context: a retrieved chunk containing one of them counts as the correct passage (passage-level hit@k / MRR). Out-of-scope questions have no context and expect the refusal sentence.",
+  "fields": {
+    "id": "question id",
+    "question": "user question",
+    "language": "language of the question (en | fr); the answer must be in this language",
+    "category": "diagnostic_code | maintenance_interval | procedure | symptom | out_of_scope",
+    "contexts": "list of {source, page, text}; page is the 1-based PDF page, or null for an OBD-II code row",
+    "anchors": "substrings of the contexts identifying the answer passage",
+    "reference_answer": "expected answer, grounded in the contexts",
+    "expect_refusal": "true for out-of-scope questions"
+  },
+  "questions": [
+    {
+      "id": "g01",
+      "question": "What does diagnostic code P0420 mean?",
+      "language": "en",
+      "category": "diagnostic_code",
+      "contexts": [
+        {"source": "obd_codes.json", "page": null, "text": "P0420: Catalyst System Efficiency Below Threshold (Bank 1)"}
+      ],
+      "anchors": ["P0420: Catalyst System Efficiency Below Threshold"],
+      "reference_answer": "P0420 means \"Catalyst System Efficiency Below Threshold (Bank 1)\": the catalytic converter on bank 1 is not working as efficiently as it should.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g02",
+      "question": "Mon lecteur OBD affiche le code P0171, que signifie-t-il ?",
+      "language": "fr",
+      "category": "diagnostic_code",
+      "contexts": [
+        {"source": "obd_codes.json", "page": null, "text": "P0171: System too Lean (Bank 1)"}
+      ],
+      "anchors": ["P0171: System too Lean"],
+      "reference_answer": "Le code P0171 signifie « System too Lean (Bank 1) » : le mélange air-carburant est trop pauvre sur la rangée de cylindres 1.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g03",
+      "question": "Which diagnostic code indicates a crankshaft position sensor A circuit low input?",
+      "language": "en",
+      "category": "diagnostic_code",
+      "contexts": [
+        {"source": "obd_codes.json", "page": null, "text": "P0337: Crankshaft Position Sensor A Circuit Low Input"}
+      ],
+      "anchors": ["P0337: Crankshaft Position Sensor A Circuit Low Input"],
+      "reference_answer": "The code is P0337: Crankshaft Position Sensor A Circuit Low Input.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g04",
+      "question": "How often should I replace the engine air filter?",
+      "language": "en",
+      "category": "maintenance_interval",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 547, "text": "Other maintenance items 1 Replace cabin air filter.Every 20000 miles (32000 km) Replace engine air filter.Every 30000 miles (48000 km) Change engine coolant."}
+      ],
+      "anchors": ["Replace engine air filter.Every 30000 miles"],
+      "reference_answer": "Replace the engine air filter every 30,000 miles (48,000 km).",
+      "expect_refusal": false
+    },
+    {
+      "id": "g05",
+      "question": "When should the spark plugs be replaced?",
+      "language": "en",
+      "category": "maintenance_interval",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 547, "text": "2At 100000 miles (160000 km) Replace spark plugs.Every 100000 miles (160000 km) Inspect accessory drive belt(s)."}
+      ],
+      "anchors": ["Replace spark plugs.Every 100000 miles"],
+      "reference_answer": "The spark plugs should be replaced every 100,000 miles (160,000 km).",
+      "expect_refusal": false
+    },
+    {
+      "id": "g06",
+      "question": "À quelle fréquence faut-il permuter les pneus ?",
+      "language": "fr",
+      "category": "maintenance_interval",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-French.pdf", "page": 626, "text": "8 000 km (5 000 mi) Permuter les pneus, contrôler l'usure des pneus et mesurer la profondeur des sculptures."}
+      ],
+      "anchors": ["8 000 km (5 000 mi) Permuter les pneus"],
+      "reference_answer": "Les pneus doivent être permutés tous les 8 000 km (5 000 mi), en contrôlant à cette occasion leur usure et la profondeur des sculptures.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g07",
+      "question": "How do I check the engine oil level?",
+      "language": "en",
+      "category": "procedure",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 325, "text": "5. Open the hood. See Opening and Closing the Hood (page 317). 6. Remove the dipstick and wipe it with a clean, lint-free cloth. See Under Hood Overview (page 319). 7. Replace the dipstick and remove it again to check the oil level. See Engine Oil Dipstick (page 322). 8. Make sure that the oil level is between the maximum and minimum marks. If the oil level is at the minimum mark, add oil immediately."}
+      ],
+      "anchors": ["wipe it with a clean, lint-free cloth"],
+      "reference_answer": "Open the hood, remove the dipstick and wipe it with a clean, lint-free cloth, reinsert it and remove it again to read the level. The oil level must be between the minimum and maximum marks; if it is at the minimum mark, add oil immediately.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g08",
+      "question": "Comment démarrer le véhicule avec des câbles et une batterie d'appoint ?",
+      "language": "fr",
+      "category": "procedure",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-French.pdf", "page": 342, "text": "1. Branchez le câble de démarrage positif (+) à la borne positive (+) de la batterie déchargée. 2. Branchez l'autre extrémité du câble positif (+) à la borne positive (+) de la batterie d'appoint. 3. Branchez le câble négatif (-) à la borne négative (-) de la batterie d'appoint. 4. Effectuez le dernier branchement du câble négatif (-) à une pièce métallique exposée du moteur du véhicule en panne, à bonne distance de la batterie et du circuit d'injection, ou branchez le câble négatif (-) à un point de connexion de masse, si disponible."}
+      ],
+      "anchors": ["borne négative (-) de la batterie d'appoint"],
+      "reference_answer": "Branchez le câble positif (+) sur la borne positive de la batterie déchargée puis sur la borne positive de la batterie d'appoint ; branchez le câble négatif (-) sur la borne négative de la batterie d'appoint, puis faites le dernier branchement sur une pièce métallique exposée du moteur du véhicule en panne, loin de la batterie et du circuit d'injection. Démarrez ensuite le véhicule de secours.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g09",
+      "question": "How do I change a flat tire?",
+      "language": "en",
+      "category": "procedure",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 380, "text": "1. Place the vehicle jack at the jacking point next to the tire you are changing. Turn the jack handle clockwise until the wheel is completely off the ground. 2. Remove the lug nuts with the lug wrench. 3. Replace the flat tire with the spare tire, making sure the valve stem is facing outward. Reinstall the lug nuts until the wheel is snug against the hub. Do not fully tighten the lug nuts until the wheel has been lowered. 4. Lower the wheel by turning the jack handle counterclockwise. 5. Remove the vehicle jack and fully tighten the lug nuts in the order shown."}
+      ],
+      "anchors": ["Remove the lug nuts with the lug wrench"],
+      "reference_answer": "Place the jack at the jacking point next to the flat tire and raise the wheel off the ground, remove the lug nuts with the lug wrench, fit the spare with the valve stem facing outward and reinstall the lug nuts snugly, lower the wheel, then remove the jack and fully tighten the lug nuts in the order shown.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g10",
+      "question": "What does it mean when the battery warning light comes on while driving?",
+      "language": "en",
+      "category": "symptom",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 108, "text": "Battery If it illuminates while driving, it indicates a malfunction. Switch off all unnecessary electrical equipment and have the system checked by an authorized dealer immediately."}
+      ],
+      "anchors": ["Battery If it illuminates while driving"],
+      "reference_answer": "It indicates a malfunction. Switch off all unnecessary electrical equipment and have the system checked by an authorized dealer immediately.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g11",
+      "question": "Le message indiquant que le circuit de charge doit être réparé s'affiche, que dois-je faire ?",
+      "language": "fr",
+      "category": "symptom",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-French.pdf", "page": 145, "text": "Le circuit de charge doit être réparé. Si ce témoin reste allumé ou continue de s'allumer, contactez un concessionnaire autorisé dès que possible."}
+      ],
+      "anchors": ["Le circuit de charge doit être réparé"],
+      "reference_answer": "Le circuit de charge doit être réparé : si le témoin reste allumé ou continue de s'allumer, contactez un concessionnaire autorisé dès que possible.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g12",
+      "question": "What should I do if the engine does not start after three attempts?",
+      "language": "en",
+      "category": "symptom",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 174, "text": "Failure to Start If you cannot start the engine after three attempts, wait 10 seconds and follow this procedure: 1. Fully press the brake pedal. 2. Move the transmission selector lever to position P. 3. Fully press the accelerator pedal and hold it there. 4. Start the engine."}
+      ],
+      "anchors": ["If you cannot start the engine after three attempts"],
+      "reference_answer": "Wait 10 seconds, then fully press the brake pedal, move the transmission selector lever to P, fully press the accelerator pedal and hold it there, and start the engine.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g13",
+      "question": "Why does the low tire pressure warning light come on after a cold night?",
+      "language": "en",
+      "category": "symptom",
+      "contexts": [
+        {"source": "2017-F-150-Owners-Manual-English.pdf", "page": 373, "text": "If the vehicle is stationary overnight with the outside temperature significantly lower than the daytime temperature, the tire pressure may decrease about 3 psi (21 kPa) for a drop of 30°F (17°C) in ambient temperature. This lower pressure value may be detected by the tire pressure monitoring system as being significantly lower than the recommended inflation pressure and activate the system warning light for low tire"}
+      ],
+      "anchors": ["the tire pressure may decrease about 3 psi"],
+      "reference_answer": "When the vehicle stays outside overnight and the temperature drops, tire pressure decreases by about 3 psi (21 kPa) for every 30°F (17°C) drop; the tire pressure monitoring system can detect this lower pressure and turn on the low tire pressure warning light.",
+      "expect_refusal": false
+    },
+    {
+      "id": "g14",
+      "question": "How do I replace the timing belt on a 2015 Toyota Corolla?",
+      "language": "en",
+      "category": "out_of_scope",
+      "contexts": [],
+      "anchors": [],
+      "reference_answer": "I don't have enough information in the documentation to answer that reliably.",
+      "expect_refusal": true
+    },
+    {
+      "id": "g15",
+      "question": "Quel est le prix d'une assurance auto pour un F-150 au Québec ?",
+      "language": "fr",
+      "category": "out_of_scope",
+      "contexts": [],
+      "anchors": [],
+      "reference_answer": "Je n'ai pas assez d'informations dans la documentation pour répondre de façon fiable.",
+      "expect_refusal": true
+    }
+  ]
+}
