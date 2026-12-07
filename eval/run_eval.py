@@ -2,6 +2,7 @@
 #
 #   python eval/run_eval.py                 # retrieval + generation + Ragas (long: 1-2 h on CPU)
 #   python eval/run_eval.py --no-ragas      # retrieval + generation only
+#   python eval/run_eval.py --ragas-from eval/results/run_X.json   # (re)score a saved run only
 #
 # For each golden question the real engine (`query_rag`) is run. Measured:
 # - passage hit@k / MRR: rank of the first chunk sent to the LLM that contains an anchor of the
@@ -176,9 +177,23 @@ def main() -> None:
     ap.add_argument("--golden", default=str(ROOT / "data" / "benchmark_golden.json"))
     ap.add_argument("--no-ragas", action="store_true")
     ap.add_argument("--only", nargs="*", help="question ids to run")
+    ap.add_argument("--ragas-from", default=None,
+                    help="score the answers of a saved run (no retrieval / generation), in place")
     a = ap.parse_args()
 
     s = get_settings()
+    if a.ragas_from:
+        path = Path(a.ragas_from)
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        rows = saved.pop("rows")
+        saved.pop("aggregate", None)
+        saved["judge"] = JUDGE_MODEL
+        print(f"Ragas: scoring {path.name} (judge {JUDGE_MODEL})...", flush=True)
+        run_ragas(rows)
+        agg = save(path, saved, rows, saved.get("top_k", s.top_k))
+        print(json.dumps(agg, indent=2), flush=True)
+        print(f"saved {path}", flush=True)
+        return
     questions = json.loads(Path(a.golden).read_text(encoding="utf-8"))["questions"]
     if a.only:
         questions = [q for q in questions if q["id"] in a.only]
