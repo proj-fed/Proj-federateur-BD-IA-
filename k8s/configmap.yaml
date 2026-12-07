@@ -1,0 +1,17 @@
+# Non-secret settings, read by the backend as environment variables (pydantic-settings).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: vda
+data:
+  QDRANT_URL: http://qdrant:6333
+  QDRANT_COLLECTION: manuals_256
+  # The LLM runs outside the cluster (GPU host or a GPU node pool); set its address here.
+  OLLAMA_URL: http://ollama.vda.svc.cluster.local:11434
+  LLM_MODEL: mistral:7b-instruct
+  CORS_ORIGINS: '["https://vda.example.com"]'
+  ENVIRONMENT: production
+  WEB_CONCURRENCY: "2"
+  POSTGRES_DB: vda
+  POSTGRES_USER: vda

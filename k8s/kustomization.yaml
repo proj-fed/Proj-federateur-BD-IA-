@@ -1,0 +1,12 @@
+# kubectl apply -k k8s/   (create the backend-secrets Secret first, see secret.example.yaml)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: vda
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - qdrant.yaml
+  - postgres.yaml
+  - backend.yaml
+  - frontend.yaml
+  - ingress.yaml

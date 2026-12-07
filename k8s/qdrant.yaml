@@ -1,0 +1,55 @@
+# Qdrant: StatefulSet + PersistentVolumeClaim (the index survives pod restarts) and a
+# ClusterIP service reachable only inside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant
+  namespace: vda
+spec:
+  selector: { app: qdrant }
+  ports:
+    - { name: http, port: 6333, targetPort: 6333 }
+    - { name: grpc, port: 6334, targetPort: 6334 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: qdrant
+  namespace: vda
+spec:
+  serviceName: qdrant
+  replicas: 1
+  selector:
+    matchLabels: { app: qdrant }
+  template:
+    metadata:
+      labels: { app: qdrant }
+    spec:
+      securityContext: { fsGroup: 1000 }
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.20.0
+          ports:
+            - { containerPort: 6333, name: http }
+            - { containerPort: 6334, name: grpc }
+          env:
+            - { name: QDRANT__TELEMETRY_DISABLED, value: "true" }
+          volumeMounts:
+            - { name: storage, mountPath: /qdrant/storage }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 6333 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /livez, port: 6333 }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 250m, memory: 1Gi }
+            limits: { memory: 2Gi }
+  volumeClaimTemplates:
+    - metadata:
+        name: storage
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: { storage: 5Gi }

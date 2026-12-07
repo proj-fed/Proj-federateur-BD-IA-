@@ -1,0 +1,26 @@
+# One host: /api/* -> backend, everything else -> frontend (ingress-nginx).
+# SSE: proxy buffering off and long read timeouts, or tokens arrive in one block at the end.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vda
+  namespace: vda
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-body-size: 1m
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: vda.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: backend, port: { number: 8000 } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 3000 } }
