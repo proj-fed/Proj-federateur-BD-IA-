@@ -74,6 +74,21 @@ body {
 .citation-badge:hover { transform: translateY(-1px); background: rgb(186 230 253); }
 .citation-badge--active { color: white; background: rgb(2 132 199); border-color: rgb(2 132 199); }
 
+/* hover preview of a cited passage */
+.citation { position: relative; display: inline-block; }
+.citation-preview {
+  position: absolute; z-index: 20; bottom: calc(100% + 6px); left: 50%;
+  width: min(22rem, 80vw); transform: translate(-50%, 4px);
+  padding: 0.6rem 0.75rem; border-radius: 0.6rem; font-size: 0.75rem; line-height: 1.45;
+  color: rgb(51 65 85); background: white; border: 1px solid rgb(186 230 253);
+  box-shadow: 0 10px 25px -10px rgb(0 0 0 / 0.25);
+  opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+}
+.citation:hover .citation-preview, .citation:focus-within .citation-preview { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-color-scheme: dark) {
+  .citation-preview { color: rgb(226 232 240); background: rgb(15 23 42); border-color: rgb(51 65 85); }
+}
+
 /* "typing" dots while searching */
 .typing-dots { display: inline-flex; gap: 3px; }
 .typing-dots span {

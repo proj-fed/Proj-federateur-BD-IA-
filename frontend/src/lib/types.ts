@@ -11,6 +11,12 @@ export interface SourceChunk {
   doc_type: string;
   language: string;
   rerank_score: number;
+  dense_score: number | null;
+  hybrid_rank: number | null;
+  doc_id: string | null;
+  doc_title: string | null;
+  doc_sha256: string | null;
+  ingested_at: string | null;
 }
 
 export interface Latency {
@@ -19,6 +25,16 @@ export interface Latency {
   ttft_ms: number | null;
   generation_ms: number;
   total_ms: number;
+  embed_ms: number | null;
+  dense_ms: number | null;
+  sparse_ms: number | null;
+}
+
+export type Stage = "guardrail" | "cache" | "retrieval" | "rerank" | "generation";
+
+export interface StatusEvent {
+  type: "status";
+  stage: Stage;
 }
 
 export interface SourcesEvent {
@@ -42,6 +58,11 @@ export interface DoneEvent {
   latency: Latency;
   input_tokens: number | null;
   output_tokens: number | null;
+  model: string | null;
+  cost_usd: number | null;
+  cached: boolean;
+  cache_similarity: number | null;
+  blocked: string | null;
   session_id: string | null;
   query_id: number | null;
 }
@@ -52,7 +73,7 @@ export interface ErrorEvent {
   message: string;
 }
 
-export type RagEvent = SourcesEvent | TokenEvent | DoneEvent | ErrorEvent;
+export type RagEvent = StatusEvent | SourcesEvent | TokenEvent | DoneEvent | ErrorEvent;
 
 export interface Health {
   status: "ok" | "degraded";
@@ -66,8 +87,11 @@ export interface Telemetry {
   clientTtftMs: number | null;
   clientTotalMs: number | null;
   server: Latency | null;
-  avgScore: number | null;
-  bestScore: number | null;
+  /** mean / best normalized cross-encoder relevance of the chunks sent to the model (0..1) */
+  avgRelevance: number | null;
+  bestRelevance: number | null;
+  tokens: number;
+  tokensPerSec: number | null;
 }
 
 export type ChatStatus = "idle" | "loading" | "streaming" | "error";
@@ -87,6 +111,8 @@ export interface AssistantMessage {
   done: DoneEvent | null;
   error: string | null;
   stopped: boolean;
+  stage: Stage | null;
+  feedback: 1 | -1 | null;
   telemetry: Telemetry;
 }
 

@@ -60,6 +60,7 @@ export default function Home() {
           status={chat.status}
           onCite={(m, index) => setDrawer({ messageId: m.id, index })}
           onExample={(q) => chat.send(q)}
+          onRate={(m, rating) => { if (m.done?.query_id) void chat.rate(m.id, m.done.query_id, rating); }}
         />
       </main>
 
@@ -71,6 +72,7 @@ export default function Home() {
       </div>
 
       <SourceDrawer
+        question={drawerMessage?.question ?? ""}
         sources={drawerMessage?.sources ?? []}
         citedIds={drawerMessage?.done?.cited_chunk_ids ?? []}
         active={drawerMessage ? drawer!.index : null}
