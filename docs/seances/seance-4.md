@@ -1,24 +1,25 @@
 # Séance 4 : Backend API REST asynchrone, Pydantic v2 et streaming SSE
 
+> Mise à jour après l'audit : le code est maintenant sous `backend/`, l'historique est persisté dans PostgreSQL (séance 4, slide « persistance ») et les chiffres du §3 sont ceux mesurés le jour de l'audit (28 tests à l'époque ; 70 aujourd'hui, voir séance 6).
+
 ## 1. Livrables demandés
 
 | # | Livrable | Statut | Où |
 |---|---|---|---|
-| 1 | Moteur RAG consolidé : `app/services/rag_engine.py` exportant `async query_rag(query) -> AsyncGenerator` | ✅ | `app/services/rag_engine.py` |
+| 1 | Moteur RAG consolidé : `app/services/rag_engine.py` exportant `async query_rag(query) -> AsyncGenerator` | ✅ | `backend/app/services/rag_engine.py` |
 | 2 | Golden dataset : `data/benchmark_golden.json`, 15 questions, contextes, réponses de référence | ✅ vérifié par script | `data/benchmark_golden.json`, `scripts/verify_golden.py` |
 | 3 | Rapport d'évaluation Ragas archivé | ⏳ en cours (exécution longue, voir §5) | `eval/`, `docs/eval/` |
-| 4 | API FastAPI + DTOs Pydantic v2 + streaming SSE + Swagger | ✅ | `app/main.py`, `app/api/routes.py`, `app/schemas.py` |
+| 4 | API FastAPI + DTOs Pydantic v2 + streaming SSE + Swagger | ✅ | `backend/app/main.py`, `backend/app/api/routes.py`, `backend/app/schemas.py` |
 
 ## 2. Architecture du code
 
 ```
-app/
+backend/app/
 ├── main.py              application FastAPI : lifespan (chargement des modèles), CORS, handler d'erreurs global
 ├── schemas.py           DTOs Pydantic v2 : QueryRequest, QueryResponse, événements SSE typés, Health, History
 ├── core/config.py       paramètres (pydantic-settings, variables d'environnement / .env)
 ├── api/
 │   ├── routes.py        routeurs : /health, /api/v1/chat/stream, /api/v1/chat/sync, /api/v1/history
-│   └── history.py       historique des requêtes (mémoire ; PostgreSQL en séance 5)
 └── services/
     ├── rag_engine.py    orchestrateur : query_rag() -> événements sources / token / done / error
     ├── retrieval.py     recherche hybride Qdrant (dense + BM25, RRF) + cross-encoder + coupure de pertinence
@@ -73,7 +74,7 @@ app/
 docker compose up -d                          # Qdrant
 # Ollama doit tourner (icône dans la barre des tâches) ; pré-charger le modèle :
 ollama run mistral:7b-instruct "ok"
-python -m uvicorn app.main:app --port 8000    # attendre "Application startup complete"
+uvicorn app.main:app --app-dir backend --port 8000    # attendre "Application startup complete"
 ```
 Ouvrir http://localhost:8000/docs dans le navigateur et un terminal **Git Bash** à la racine du dépôt.
 Faire une requête de chauffe (la première génération charge le modèle en mémoire) :
@@ -81,10 +82,10 @@ Faire une requête de chauffe (la première génération charge le modèle en m�
 
 ### Min 1 — Architecture du code
 Ouvrir dans l'éditeur, dans cet ordre :
-1. `app/schemas.py` : `QueryRequest` (min/max, `Literal`, `extra="forbid"`) et les événements typés avec discriminant `type`.
-2. `app/api/routes.py` : les 4 routes, `StreamingResponse(..., media_type="text/event-stream")`, la fonction `_sse()`.
-3. `app/services/rag_engine.py` : `query_rag` (async generator), `asyncio.to_thread` pour le CPU, `llm.astream` pour le LLM.
-4. `app/main.py` : `lifespan`, CORS, handler d'exceptions global.
+1. `backend/app/schemas.py` : `QueryRequest` (min/max, `Literal`, `extra="forbid"`) et les événements typés avec discriminant `type`.
+2. `backend/app/api/routes.py` : les 4 routes, `StreamingResponse(..., media_type="text/event-stream")`, la fonction `_sse()`.
+3. `backend/app/services/rag_engine.py` : `query_rag` (async generator), `asyncio.to_thread` pour le CPU, `llm.astream` pour le LLM.
+4. `backend/app/main.py` : `lifespan`, CORS, handler d'exceptions global.
 
 ### Min 2 — Swagger
 1. http://localhost:8000/docs → montrer les 4 endpoints et les schémas en bas de page.
