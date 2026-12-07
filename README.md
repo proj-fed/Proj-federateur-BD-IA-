@@ -1,5 +1,7 @@
 # Vehicle Diagnostics & Maintenance Assistant (Advanced RAG)
 
+[![CI](https://github.com/MohamedBenMaaouia/Proj-federateur-BD-IA-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MohamedBenMaaouia/Proj-federateur-BD-IA-/actions/workflows/ci.yml)
+
 A bilingual (English / French) assistant that answers vehicle owners' and mechanics' questions from **official vehicle documentation**: owner's manuals and the standard OBD-II diagnostic trouble codes. Every answer cites its source, and the assistant **refuses to answer** when the documentation doesn't cover the question. It runs locally on open-source components: no data leaves the machine.
 
 ---
@@ -196,17 +198,30 @@ Ports are bound to `127.0.0.1` only, services share the private network `backend
 ```
 .
 ├── README.md
-├── docker-compose.yml              Qdrant (+ Redis, profile "cache")
-├── docs/
-│   └── vector-database-choice.md   argued vector database specification
+├── docker-compose.yml              dev infrastructure: qdrant, db (PostgreSQL 16), redis (profile "cache")
+├── docker-compose.prod.yml         whole application in containers (UI :3000, API :8000)
+├── .github/workflows/ci.yml        lint -> typecheck -> tests -> Docker build
+├── backend/                        FastAPI API + RAG engine
+│   ├── Dockerfile                  multi-stage: builder -> models -> slim runtime (user 10001)
+│   ├── app/
+│   │   ├── main.py                 app, lifespan, CORS, normalized JSON errors
+│   │   ├── schemas.py              Pydantic v2 DTOs and typed SSE events
+│   │   ├── api/routes.py           /health, /health/live, /health/ready, /api/v1/*
+│   │   ├── core/                   settings (config.py), Langfuse tracing (tracing.py)
+│   │   ├── db/                     SQLAlchemy 2 async: models, session, repository
+│   │   └── services/               rag_engine.py, retrieval.py, guardrails.py, cache.py, prompt.py, ...
+│   ├── tests/                      conftest.py, test_rag_pipeline.py, test_api_endpoints.py
+│   ├── pytest.ini, pyproject.toml  pytest (asyncio_mode=auto), ruff, mypy, coverage settings
+│   └── requirements*.txt
+├── frontend/                       Next.js 16 + React 19 + Tailwind 4 (useChatStream hook, drawer, telemetry)
+│   └── Dockerfile                  Next.js standalone, non-root
+├── k8s/                            Kubernetes: Ingress, Deployments, HPA, StatefulSets + PVCs, ConfigMap
 ├── data/
-│   └── raw/
-│       ├── README.md               data card: sources, validation, corrections
-│       ├── manifest.json           validated file list with checksums
-│       ├── obd_codes.json          469 OBD-II codes
-│       └── manuals/                owner's manuals (PDF, EN + FR)
-└── scripts/
-    └── validate_corpus.py          corpus validation
+│   ├── benchmark_golden.json       15 verified questions (ground_truth, ground_truth_contexts)
+│   └── raw/                        corpus: manuals (PDF, EN + FR), obd_codes.json, data card
+├── eval/                           run_eval.py (golden + Ragas), make_report.py, redteam.json, run_redteam.py
+├── scripts/                        ingest.py, ask.py, verify_golden.py, benchmarks
+└── docs/                           seances/ (French session notes and demo scripts), eval/, benchmarks
 ```
 
 ---
@@ -216,39 +231,62 @@ Ports are bound to `127.0.0.1` only, services share the private network `backend
 - [x] Validated ingestion corpus in `data/raw/`
 - [x] Product vision and initial architecture
 - [x] Argued vector database choice
-- [x] Docker Compose environment (Qdrant + Redis)
-- [x] Ingestion: loaders, chunking, dense + sparse (BM25) embeddings into Qdrant (`scripts/ingest.py`)
-- [x] Hybrid retrieval (RRF) + cross-encoder reranker + relevance cutoff (`app/services/retrieval.py`)
-- [x] Consolidated RAG engine `query_rag()` streaming typed events (`app/services/rag_engine.py`)
+- [x] Docker Compose environment (qdrant, db, redis on `backend-net`)
+- [x] Ingestion: loaders, recursive / semantic / table-aware chunking, dense + BM25 embeddings into Qdrant
+- [x] Hybrid retrieval (dense top-20 + BM25 top-20, RRF k=60) + cross-encoder reranker + relevance cutoff
+- [x] Consolidated RAG engine `query_rag()` streaming typed events
 - [x] Golden dataset: 15 verified questions (`data/benchmark_golden.json`)
-- [x] Async FastAPI API (Pydantic v2) with SSE streaming, Swagger, 28 tests
-- [ ] Ragas evaluation report (`docs/eval/ragas_report.md`)
-- [ ] PostgreSQL persistence of sessions and cited chunks
-- [ ] Web UI with streamed answers and cited chunks
-- [ ] CI/CD: GitHub Actions (ruff + pytest)
-- [ ] Ragas evaluation logged to Langfuse
-- [ ] Redis semantic cache
+- [x] Async FastAPI API (Pydantic v2) with SSE streaming and Swagger
+- [x] PostgreSQL persistence: sessions, questions, cited chunks, audit log (tokens, model, cost)
+- [x] Input guardrails (prompt injection) and red-team set
+- [x] Langfuse tracing (per-stage spans, tokens, cost, TTFT) and optional Redis semantic cache
+- [x] Next.js UI: streamed answers, Stop, citation badges and drawer, telemetry, feedback
+- [x] Tests (pytest, coverage >= 80 %), ruff, mypy, GitHub Actions CI
+- [x] Production: multi-stage Dockerfiles, `docker-compose.prod.yml`, Kubernetes manifests
+- [x] Ragas evaluation report (`docs/eval/ragas_report.md`)
 
 ---
 
-## 10. Run the assistant (API)
+## 10. Run the assistant
 
 ```bash
-pip install -r requirements.txt
-docker compose up -d                                   # Qdrant
+docker compose up -d                                   # qdrant + db (PostgreSQL, host port 5433)
+python -m venv .venv && .venv/Scripts/activate         # Windows; source .venv/bin/activate on Linux
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r backend/requirements.txt
 python scripts/ingest.py --chunk-size 256 --overlap 32 --collection manuals_256 --recreate
-python -m uvicorn app.main:app --port 8000             # Swagger: http://localhost:8000/docs
-curl -N -X POST localhost:8000/api/v1/chat/stream -H "Content-Type: application/json" --data @scripts/demo/p0420.json
-python scripts/ask.py "What does P0420 mean?"          # same engine, streamed in the terminal
-python -m pytest                                       # 28 tests, LLM and Qdrant mocked
+uvicorn app.main:app --app-dir backend --port 8000     # Swagger: http://localhost:8000/docs
+cd frontend && npm ci && npm run dev                   # UI: http://localhost:3000
 ```
+
+Whole stack in containers: `docker compose -f docker-compose.prod.yml up --build -d` (see the header of that file).
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Qdrant (point count) and Ollama status |
-| POST | `/api/v1/chat/stream` | SSE stream: `sources`, `token`..., `done` / `error` |
-| POST | `/api/v1/chat/sync` | Full answer as one JSON `QueryResponse` |
-| GET | `/api/v1/history?limit=10&offset=0` | Paginated query history |
+| GET | `/health`, `/health/live`, `/health/ready` | dependency status; liveness and readiness probes |
+| POST | `/api/v1/chat/stream` | SSE stream: `status`, `sources`, `token`..., `done` / `error` |
+| POST | `/api/v1/chat/sync` | full answer as one JSON `QueryResponse` |
+| GET | `/api/v1/history?limit=10&offset=0` | paginated history (PostgreSQL) |
+| GET | `/api/v1/sessions/{id}` | one conversation with its cited chunks |
+| POST | `/api/v1/feedback` | thumbs up / down on an answer |
+| GET | `/api/v1/documents/{name}` | source PDF (opened at the cited page by the UI) |
+| POST | `/api/v1/ingest`, GET `/api/v1/ingest/{job}` | background re-indexing (`X-API-Key`) |
+
+### Tests and quality checks
+
+```bash
+cd backend
+pip install -r requirements-dev.txt        # light: no torch, no models (everything external is mocked)
+pytest -v                                  # all tests, SQLite in memory
+pytest --cov                               # + coverage report (fails under 80 %)
+ruff check . && ruff format --check .      # lint + formatting
+mypy                                       # type check (pydantic.mypy plugin)
+# against PostgreSQL instead of SQLite:
+TEST_DATABASE_URL=postgresql+asyncpg://vda:vda_dev_password@127.0.0.1:5433/vda_test pytest
+cd ../frontend && npm run lint && npm run build
+```
+
+Evaluation: `python eval/run_eval.py` (golden dataset + Ragas), `python eval/run_redteam.py`.
 
 Session notes and demo scripts (French): [`docs/seances/`](docs/seances/).
 
