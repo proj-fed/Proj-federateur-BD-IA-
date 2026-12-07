@@ -17,3 +17,5 @@ pypdf>=4.0
 python-dotenv>=1.0
 langchain-text-splitters>=0.3   # scripts/ingest.py (POST /api/v1/ingest)
 tqdm>=4.66
+redis>=5.0                      # semantic cache (CACHE_ENABLED=true)
+langfuse>=3.0                   # tracing (active when LANGFUSE_* keys are set)
