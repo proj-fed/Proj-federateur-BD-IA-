@@ -98,3 +98,11 @@ yarl==1.25.1
 zstandard==0.25.0
 
 
+
+# API, generation, evaluation, tests
+fastapi>=0.115
+uvicorn>=0.30
+langdetect>=1.0.9
+langchain-ollama>=0.3
+ragas>=0.3
+pytest>=8
