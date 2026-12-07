@@ -55,7 +55,7 @@ Les manifestes sont validés (`kubectl kustomize k8s`, aussi en CI) ; ils n'ont 
 | Vérification | Résultat |
 |---|---|
 | `docker build --no-cache` frontend | OK, image **330 Mo** (Next.js standalone, Node 22 Alpine, utilisateur 10001) |
-| `docker build` backend | build lancé : la résolution choisit bien `torch-2.15.0+cpu` (209 Mo) ; **non terminé en local**, le disque du poste de dev était plein (les couches torch + modèles occupent plusieurs Go). L'image est construite par le job `docker` de la CI GitHub |
+| `docker build` backend | build lancé : la résolution choisit bien `torch-2.15.0+cpu` (209 Mo) ; non terminé en local (disque du poste de dev plein : les couches torch + modèles occupent plusieurs Go) ; **construite avec succès par le job `docker` de la CI GitHub** (14 min, run 47907269118) |
 | `docker compose -f docker-compose.prod.yml config` | valide |
 | `kubectl kustomize k8s` | valide (12 objets) |
 | `docker compose -f docker-compose.prod.yml up --build -d` | **non exécuté en local** pour la même raison (place disque) ; à faire sur la machine de soutenance, avec au moins 10 Go libres |
