@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-07T15:51:44+00:00",
+  "mode": "hybrid",
+  "k": 6,
+  "questions": "../data/eval/questions.json",
+  "collections": {
+    "manuals_256": {
+      "hit_at_1": 0.3,
+      "hit_at_3": 0.6,
+      "hit_at_6": 0.8,
+      "mrr": 0.48666666666666664,
+      "latency_ms_mean": 2116.6797699998824,
+      "ranks": {
+        "q1": 1,
+        "q2": 5,
+        "q3": 2,
+        "q4": null,
+        "q5": 6,
+        "q6": 2,
+        "q7": 1,
+        "q8": 2,
+        "q9": 1,
+        "q10": null
+      }
+    },
+    "manuals_512": {
+      "hit_at_1": 0.3,
+      "hit_at_3": 0.8,
+      "hit_at_6": 0.8,
+      "mrr": 0.5333333333333333,
+      "latency_ms_mean": 2077.690419999908,
+      "ranks": {
+        "q1": 2,
+        "q2": 3,
+        "q3": 2,
+        "q4": null,
+        "q5": 1,
+        "q6": 1,
+        "q7": 2,
+        "q8": 2,
+        "q9": 1,
+        "q10": null
+      }
+    }
+  }
+}

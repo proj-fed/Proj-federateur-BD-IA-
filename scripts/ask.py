@@ -30,13 +30,38 @@ def print_sources(ev: SourcesEvent, full: bool) -> None:
         print(f"      {DIM}{text}{RESET}")
 
 
-async def run(question: str, language: str, sources_only: bool, full: bool) -> int:
+async def run(question: str, language: str, sources_only: bool, full: bool,
+              compare: bool = False) -> int:
     from app.services import retrieval
     from app.services.rag_engine import query_rag
 
     print(f"{DIM}loading models...{RESET}", end="\r")
     await asyncio.to_thread(retrieval.warm_up)
     print(f"{BOLD}Question:{RESET} {question}")
+
+    if compare:
+        from app.core.config import get_settings
+        from app.services.language import resolve_language
+        st = get_settings()
+        lang = resolve_language(question, language)
+        hybrid = await asyncio.to_thread(retrieval.hybrid_search, question, lang, st.fetch_k)
+        order = [c.chunk_id for c in hybrid]
+        print(f"\n{BOLD}BEFORE rerank: hybrid search (dense + BM25, RRF fusion), top 8 of "
+              f"{len(hybrid)}{RESET}")
+        for i, c in enumerate(hybrid[:8], 1):
+            where = f"p.{c.page}" if c.page else c.chunk_id
+            print(f"  #{i}  rrf={c.fusion_score:.4f}  {c.source} {where}  "
+                  f"{DIM}{c.text[:70].replace(chr(10), ' ')}{RESET}")
+        ranked = await asyncio.to_thread(retrieval.rerank, question, list(hybrid))
+        kept = retrieval.apply_cutoff(ranked, st.rerank_margin, st.top_k)
+        print(f"\n{BOLD}AFTER rerank: cross-encoder, cutoff {st.rerank_margin} below best, "
+              f"top {st.top_k} -> {len(kept)} kept{RESET}")
+        for i, c in enumerate(ranked[:8], 1):
+            where = f"p.{c.page}" if c.page else c.chunk_id
+            mark = "KEPT" if c in kept else "cut "
+            print(f"  #{i}  {mark} rerank={c.rerank_score:+.2f} (was #{order.index(c.chunk_id) + 1})"
+                  f"  {c.source} {where}  {DIM}{c.text[:60].replace(chr(10), ' ')}{RESET}")
+        return 0
 
     if sources_only:
         from app.services.language import resolve_language
@@ -73,8 +98,10 @@ def main() -> None:
     ap.add_argument("--language", choices=["auto", "en", "fr"], default="auto")
     ap.add_argument("--sources-only", action="store_true", help="retrieval only, no LLM call")
     ap.add_argument("--full", action="store_true", help="print the full text of each chunk")
+    ap.add_argument("--compare", action="store_true",
+                    help="show the chunks before and after reranking (no LLM call)")
     a = ap.parse_args()
-    sys.exit(asyncio.run(run(a.question, a.language, a.sources_only, a.full)))
+    sys.exit(asyncio.run(run(a.question, a.language, a.sources_only, a.full, a.compare)))
 
 
 if __name__ == "__main__":
