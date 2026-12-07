@@ -26,14 +26,14 @@ from tqdm import tqdm
 
 
 
+load_dotenv()  # before reading any setting, so .env values apply
+
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 SPARSE_MODEL = os.getenv("SPARSE_MODEL", "Qdrant/bm25")
-DENSE_DIM = 1024
 LANG_NAME = {"en": "english", "fr": "french"}
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
-
-load_dotenv()
+EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 DATA_DIR = Path(os.getenv("DATA_DIR", "data/raw"))
 
 Record = dict  # {"text": str, "metadata": {...}}
@@ -108,7 +108,7 @@ def get_tokenizer():
 @lru_cache(maxsize=1)
 def get_model():
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(EMBEDDING_MODEL)  # ~2.3 GB on first run
+    return SentenceTransformer(EMBEDDING_MODEL)
 
 
 def count_tokens(text: str) -> int:
@@ -194,7 +194,8 @@ def ensure_collection(client: QdrantClient, name: str, recreate: bool) -> None:
         return
     client.create_collection(
         collection_name=name,
-        vectors_config={"dense": models.VectorParams(size=DENSE_DIM, distance=models.Distance.COSINE)},
+        vectors_config={"dense": models.VectorParams(
+            size=get_model().get_sentence_embedding_dimension(), distance=models.Distance.COSINE)},
         sparse_vectors_config={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
     )
     for field in ("language", "doc_type", "source"):
