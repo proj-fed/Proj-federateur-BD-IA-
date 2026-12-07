@@ -1,0 +1,1017 @@
+{
+  "timestamp": "20261207_172611",
+  "collection": "manuals_256",
+  "llm": "mistral:7b-instruct",
+  "judge": "qwen2.5:14b",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "fetch_k": 30,
+  "top_k": 6,
+  "rerank_margin": 4.0,
+  "hardware": "Windows 11, CPU + RTX 2050 4 GB (LLM mostly on CPU), Ollama",
+  "aggregate": {
+    "n_questions": 15,
+    "n_in_scope": 13,
+    "n_out_of_scope": 2,
+    "passage_hit_at_6": 0.6923,
+    "passage_hit_at_1": 0.6923,
+    "passage_mrr": 0.6923,
+    "hybrid_only_hit_at_6": 0.7692,
+    "hybrid_only_mrr": 0.6032,
+    "code_exact_first": 1.0,
+    "refusal_correct_rate": 1.0,
+    "false_refusal_rate": 0.0,
+    "chunks_sent_mean": 4.4,
+    "errors": 0,
+    "latency_ms": {
+      "retrieval_mean": 2252.36,
+      "rerank_mean": 4979.6067,
+      "ttft_p50": 10630.5,
+      "ttft_p95": 15269.419999999998,
+      "total_p50": 23411.3,
+      "total_p95": 95655.25999999997
+    },
+    "faithfulness": 0.666,
+    "faithfulness_n": 13,
+    "answer_relevancy": 0.8347,
+    "answer_relevancy_n": 13,
+    "context_precision": 0.6795,
+    "context_precision_n": 13,
+    "context_recall": 0.6923,
+    "context_recall_n": 13
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "question": "What does diagnostic code P0420 mean?",
+      "language": "en",
+      "category": "diagnostic_code",
+      "expect_refusal": false,
+      "reference_answer": "P0420 means \"Catalyst System Efficiency Below Threshold (Bank 1)\": the catalytic converter on bank 1 is not working as efficiently as it should.",
+      "reference_contexts": [
+        "P0420: Catalyst System Efficiency Below Threshold (Bank 1)"
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "The diagnostic code P0420 means \"Catalyst System Efficiency Below Threshold (Bank 1)\" (obd_codes.json, P0420).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "P0420: Catalyst System Efficiency Below Threshold (Bank 1)"
+      ],
+      "sources": [
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0420",
+          "rerank_score": 6.4222
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2103.7,
+        "rerank_ms": 2231.0,
+        "ttft_ms": 11149.0,
+        "generation_ms": 11106.9,
+        "total_ms": 17540.3
+      },
+      "cited_chunk_ids": [
+        "P0420"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.996635886747903,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g02",
+      "question": "Mon lecteur OBD affiche le code P0171, que signifie-t-il ?",
+      "language": "fr",
+      "category": "diagnostic_code",
+      "expect_refusal": false,
+      "reference_answer": "Le code P0171 signifie « System too Lean (Bank 1) » : le mélange air-carburant est trop pauvre sur la rangée de cylindres 1.",
+      "reference_contexts": [
+        "P0171: System too Lean (Bank 1)"
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "Le code P0171 indique qu'il y a un problème avec la mauvaise alimentation en carburant du cylindre 1 de votre Ford F-150 de l'année 2017. (obd_codes.json, P0171)",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "P0171: System too Lean (Bank 1)"
+      ],
+      "sources": [
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0171",
+          "rerank_score": 2.7096
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2232.8,
+        "rerank_ms": 4227.5,
+        "ttft_ms": 7336.2,
+        "generation_ms": 12858.2,
+        "total_ms": 19318.6
+      },
+      "cited_chunk_ids": [
+        "P0171"
+      ],
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.48038603997316476,
+      "context_precision": 0.9999999999,
+      "context_recall": 0.5
+    },
+    {
+      "id": "g03",
+      "question": "Which diagnostic code indicates a crankshaft position sensor A circuit low input?",
+      "language": "en",
+      "category": "diagnostic_code",
+      "expect_refusal": false,
+      "reference_answer": "The code is P0337: Crankshaft Position Sensor A Circuit Low Input.",
+      "reference_contexts": [
+        "P0337: Crankshaft Position Sensor A Circuit Low Input"
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "The diagnostic code that indicates a Crankshaft Position Sensor A circuit low input is P0337. (obd_codes.json, P0337)",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "P0337: Crankshaft Position Sensor A Circuit Low Input",
+        "P0338: Crankshaft Position Sensor A Circuit High Input",
+        "P0387: Crankshaft Position Sensor B Circuit Low Input",
+        "P0342: Camshaft Position Sensor Circuit Low Input",
+        "P0343: Camshaft Position Sensor Circuit High Input",
+        "P0388: Crankshaft Position Sensor B Circuit High Input"
+      ],
+      "sources": [
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0337",
+          "rerank_score": 7.9753
+        },
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0338",
+          "rerank_score": 7.9217
+        },
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0387",
+          "rerank_score": 7.8746
+        },
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0342",
+          "rerank_score": 7.7931
+        },
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0343",
+          "rerank_score": 7.2513
+        },
+        {
+          "source": "obd_codes.json",
+          "page": null,
+          "chunk_id": "P0388",
+          "rerank_score": 7.1756
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2122.9,
+        "rerank_ms": 1153.3,
+        "ttft_ms": 4700.0,
+        "generation_ms": 6994.6,
+        "total_ms": 10271.0
+      },
+      "cited_chunk_ids": [
+        "P0337"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9220605425139952,
+      "context_precision": 0.9999999999833333,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g04",
+      "question": "How often should I replace the engine air filter?",
+      "language": "en",
+      "category": "maintenance_interval",
+      "expect_refusal": false,
+      "reference_answer": "Replace the engine air filter every 30,000 miles (48,000 km).",
+      "reference_contexts": [
+        "Other maintenance items 1 Replace cabin air filter.Every 20000 miles (32000 km) Replace engine air filter.Every 30000 miles (48000 km) Change engine coolant."
+      ],
+      "hybrid_rank": 5,
+      "rank": null,
+      "answer": "The engine air filter should be replaced every 5,000 miles (8,000 km) or six months, according to the documents (2017-F-150-Owners-Manual-English.pdf, p.549 and p.548).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "Operating in dusty or sandy conditions (such as unpaved or dusty roads)\nReplace engine air filter.Inspect frequently, service\nas required\nInspect the wheels and related components for abnormal\nnoise, wear, looseness or drag.\nEvery \n5,000 mi (8,000 km)\nRotate tires, inspect tires for wear and measure tread\ndepth.\nChange engine oil and filter.\n*Every \n5,000 mi (8,000 km)\nor six months\nChange transfer case fluid (Four-wheel drive vehicles).Every 60,000 mi\n(96,000 km)\n*\nReset your Intelligent Oil-Life Monitor after each engine oil and filter change.\nOff-road operation\nInspect steering linkage, ball joints and U-joints. Lubricate\nif equipped with grease fittings.\nInspect frequently, service\nas required\nReplace engine air filter.\nChange engine oil and filter.\n*Every \n5,000 mi (8,000 km)\nor six months\nInspect the wheels and related components for abnormal\nnoise, wear, looseness or drag.\nRotate tires, inspect tires for wear and measure tread\ndepth.",
+        "the engine air filter replacement.\nTowing a trailer or using a car-top carrier\nChange engine oil and filter as indicated by the information\ndisplay and perform services listed in the Normal Scheduled Maintenance chart.\nAs required\nInspect and lubricate U-joints.Inspect frequently, service\nas required See axle maintenance items under \nExceptions.\nChange transfer case fluid (Four-wheel drive vehicles).Every 60,000 mi\n(96,000 km) Replace spark plugs.\nExtensive idling or low-speed driving for long distances, as in heavy commercial use\n(such as delivery, taxi, patrol car or livery)\nChange engine oil and filter as indicated by the information\ndisplay and perform services listed in the Normal Scheduled Maintenance chart.\nAs required\nReplace engine air filter.Inspect frequently, service\nas required\nChange transfer case fluid (Four-wheel drive vehicles).Every \n60,000 mi\n(96,000 km) Replace spark plugs.\n545\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nScheduled Maintenance",
+        "Si le régime du moteur chute sous les\n350 tr/min et que les sièges refroidissants\nsont en fonction, la fonction se désactive\nautomatiquement. Vous devrez la\nréactiver.\nRemplacement du filtre à air de siège\nà régulation de température\nVotre véhicule est équipé de filtres à air à\nvie, intégrés dans les sièges. Ce filtre ne\nnécessite aucun entretien périodique et\nn'a jamais besoin d'être remplacé.\n176\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nSièges",
+        "REMPLACEMENT DU FILTRE À\nAIR\nAVERTISSEMENT\nPour réduire les risques de\ndommages au véhicule et de\nbrûlures, ne démarrez pas le moteur\nlorsque le filtre à air est déposé et ne retirez\npas le filtre à air lorsque le moteur tourne.\nNota : L'emploi d'un filtre à air inadéquat\nrisque de provoquer de graves dommages\nau moteur. Dommages aux composants\nqui en résulteraient et qui pourraient ne pas\nêtre couverts par la garantie du véhicule;\nNota : Lors de l'entretien du filtre à air,\névitez la pénétration d'un corps étranger\ndans le circuit d'admission d'air. Même les\npetites particules sont susceptibles\nd'endommager le moteur.\nRemplacez l'élément de filtre à air\nuniquement par un élément recommandé.\nVoir \nCapacités et spécifications (page\n435).\nRemplacez l'élément de filtre à air aux\nintervalles appropriés. Voir \nEntretien de\nvotre véhicule (page 616).\nE191820\nx2\n1. Défaites les trois attaches qui fixent le\ncouvercle de filtre à air sur le boîtier.",
+        "Conduite dans des conditions poussiéreuses ou sablonneuses (comme des routes non\ngoudronnées ou poussiéreuses)\nChanger l'huile moteur et le filtre.\n*T ous les 8 000 km\n(5 000 mi) ou six mois\nVidangez l'huile pour boîte de transfert (véhicules à\nquatre roues motrices).\nT ous les 96 000 km\n(60 000 mi)\n*\nRéinitialisez l'indicateur de durée d'huile intelligent après chaque vidange d'huile moteur\net chaque remplacement du filtre.\nUtilisation en tout-terrain\nVérifier la timonerie de direction, les rotules et les joints\nde cardan. Lubrifiez s'ils sont munis de graisseurs.\nInspectez fréquemment,\nremplacez si nécessaire\nRemplacez le filtre à air du moteur.\nChanger l'huile moteur et le filtre.\n*T ous les \n8 000 km\n(5 000 mi) ou six mois\nInspectez les roues et les pièces connexes pour déceler\ntout bruit, usure, jeu ou frottement anormal.",
+        "on exposure to dusty and dirty conditions.\nVehicles operated in these conditions\nrequire frequent inspection and\nreplacement of the engine air filter.\n547\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nScheduled Maintenance"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 549,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p549_c0",
+          "rerank_score": 4.3985
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 548,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p548_c1",
+          "rerank_score": 3.7738
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 179,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p179_c2",
+          "rerank_score": 3.1034
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 391,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p391_c0",
+          "rerank_score": 2.7581
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 627,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p627_c0",
+          "rerank_score": 2.5072
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 550,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p550_c2",
+          "rerank_score": 2.4908
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2157.3,
+        "rerank_ms": 4619.5,
+        "ttft_ms": 10218.4,
+        "generation_ms": 15885.3,
+        "total_ms": 22662.3
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p549_c0"
+      ],
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.9029097782225145,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "g05",
+      "question": "When should the spark plugs be replaced?",
+      "language": "en",
+      "category": "maintenance_interval",
+      "expect_refusal": false,
+      "reference_answer": "The spark plugs should be replaced every 100,000 miles (160,000 km).",
+      "reference_contexts": [
+        "2At 100000 miles (160000 km) Replace spark plugs.Every 100000 miles (160000 km) Inspect accessory drive belt(s)."
+      ],
+      "hybrid_rank": 12,
+      "rank": null,
+      "answer": "The spark plugs should be replaced at the appropriate intervals. For more information, see Scheduled Maintenance (page 539) in the 2017 Ford F-150 Owner's Manual - English.",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "MOTORCRAFT PARTS - 3.5L ECOBOOST™\n3.5L EcoboostComponent\nFA-1883Air filter element.\nFL-500-SOil filter.\nBXT-48H6-610Battery.\nBXT-94RH7-730\n(King Ranch, Lariat and Premium)\nSP-534Spark plugs.\nWW-2242Windshield wiper blade.\nFP-79Cabin air filter.\nFor scheduled maintenance, we\nrecommend Motorcraft® replacement\nparts available at your Ford dealer or at\nfordparts.com. These parts meet or exceed\nFord Motor Company’s specifications and\nare engineered for your vehicle. Use of\nother parts may impact vehicle\nperformance, emissions and durability.\nYour warranty may be void for any damage\nrelated to use of other parts.\nIf a Motorcraft® oil filter is not available,\nuse an oil filter that meets industry\nperformance specification\nSAE/USCAR-36.\nFor spark plug replacement, contact an\nauthorized dealer. Replace the spark plugs\nat the appropriate intervals. See\nScheduled Maintenance\n (page 539).\nMOTORCRAFT PARTS - 5.0L\n5.0LComponent\nFA-1883Air filter element.",
+        "We recommend Motorcraft replacement\nparts available at your Ford dealer or at\nfordparts.com for scheduled maintenance.\nThese parts meet or exceed Ford Motor\nCompany’s specifications and are\nengineered for your vehicle. Use of other\nparts may impact vehicle performance,\nemissions and durability. Your warranty\nmay be void for any damage related to use\nof other parts.\nIf a Motorcraft oil filter is not available, use\nan oil filter that meets industry\nperformance specification\nSAE/USCAR-36.\nFor spark plug replacement, contact an\nauthorized dealer. Replace the spark plugs\nat the appropriate intervals. See\nScheduled Maintenance\n (page 539).\n384\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nCapacities and Specifications",
+        "For scheduled maintenance, we\nrecommend Motorcraft® replacement\nparts available at your Ford dealer or at\nfordparts.com. These parts meet or exceed\nFord Motor Company’s specifications and\nare engineered for your vehicle. Use of\nother parts may impact vehicle\nperformance, emissions and durability.\nYour warranty may be void for any damage\nrelated to use of other parts.\nIf a Motorcraft® oil filter is not available,\nuse an oil filter that meets industry\nperformance specification\nSAE/USCAR-36.\nFor spark plug replacement, contact an\nauthorized dealer. Replace the spark plugs\nat the appropriate intervals. See\nScheduled Maintenance\n (page 539).\nMOTORCRAFT PARTS - 3.5L\nMotorcraft Part numberComponent\nFA-1883Air filter element.\nFL-500-SOil filter.\nBXT-48H6-610Battery.\nSP-520Spark plugs.\nFT-138Transmission filter.\nWW-2242Windshield wiper blade.\nFP-79Cabin air filter.\nWe recommend Motorcraft replacement\nparts available at your Ford dealer or at\nfordparts.com for scheduled maintenance.\nThese parts meet or exceed Ford Motor",
+        "For scheduled maintenance, we\nrecommend Motorcraft® replacement\nparts available at your Ford dealer or at\nfordparts.com. These parts meet or exceed\nFord Motor Company’s specifications and\nare engineered for your vehicle. Use of\nother parts may impact vehicle\nperformance, emissions and durability.\nYour warranty may be void for any damage\nrelated to use of other parts.\nIf a Motorcraft® oil filter is not available,\nuse an oil filter that meets industry\nperformance specification\nSAE/USCAR-36.\nFor spark plug replacement, contact an\nauthorized dealer. Replace the spark plugs\nat the appropriate intervals. See\nScheduled Maintenance\n (page 539).\nVEHICLE IDENTIFICA TION\nNUMBER\nThe vehicle identification number is\nlocated on the left-hand side of the\ninstrument panel.\nE142476\nPlease note that in the graphic, XXXX is\nrepresentative of your vehicle identification\nnumber.\nThe Vehicle Identification Number contains\nthe following information:\nE142477\nWorld manufacturer identifierA\nBrake system, Gross Vehicle\nWeight Rating, Restraint Devices\nand their locations\nB\nMake, vehicle line, series, body\ntype\nC\nEngine typeD\nCheck digitE\nModel yearF",
+        "the engine air filter replacement.\nTowing a trailer or using a car-top carrier\nChange engine oil and filter as indicated by the information\ndisplay and perform services listed in the Normal Scheduled Maintenance chart.\nAs required\nInspect and lubricate U-joints.Inspect frequently, service\nas required See axle maintenance items under \nExceptions.\nChange transfer case fluid (Four-wheel drive vehicles).Every 60,000 mi\n(96,000 km) Replace spark plugs.\nExtensive idling or low-speed driving for long distances, as in heavy commercial use\n(such as delivery, taxi, patrol car or livery)\nChange engine oil and filter as indicated by the information\ndisplay and perform services listed in the Normal Scheduled Maintenance chart.\nAs required\nReplace engine air filter.Inspect frequently, service\nas required\nChange transfer case fluid (Four-wheel drive vehicles).Every \n60,000 mi\n(96,000 km) Replace spark plugs.\n545\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nScheduled Maintenance",
+        "REMPLACEMENT D'UN\nFUSIBLE\nFusibles\nAVERTISSEMENT\nRemplacez toujours un fusible par\nun fusible de même calibre. Un\nfusible de calibre supérieur peut\ncauser de graves dommages au câblage\net provoquer un incendie.\nE217331\nSi certains accessoires électriques de votre\nvéhicule ne fonctionnent pas, un fusible\nest peut-être grillé. Un fil métallique rompu\ndans le fusible révèle que ce fusible est\ngrillé. Vérifiez les fusibles appropriés avant\nde remplacer un quelconque composant\nélectrique.\nTypes de fusibles\nE207206\nType de fusibleRéférence\nMicro 2A\nMicro 3B\nMaxiC\n360\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nFusibles"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 388,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p388_c0",
+          "rerank_score": 0.5129
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 387,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p387_c1",
+          "rerank_score": 0.3771
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 387,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p387_c0",
+          "rerank_score": 0.1963
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 389,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p389_c0",
+          "rerank_score": -0.2291
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 548,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p548_c1",
+          "rerank_score": -0.8289
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 363,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p363_c0",
+          "rerank_score": -0.9973
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2269.4,
+        "rerank_ms": 5263.9,
+        "ttft_ms": 11196.8,
+        "generation_ms": 12464.6,
+        "total_ms": 19998.1
+      },
+      "cited_chunk_ids": [],
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.730628445702524,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "g06",
+      "question": "À quelle fréquence faut-il permuter les pneus ?",
+      "language": "fr",
+      "category": "maintenance_interval",
+      "expect_refusal": false,
+      "reference_answer": "Les pneus doivent être permutés tous les 8 000 km (5 000 mi), en contrôlant à cette occasion leur usure et la profondeur des sculptures.",
+      "reference_contexts": [
+        "8 000 km (5 000 mi) Permuter les pneus, contrôler l'usure des pneus et mesurer la profondeur des sculptures."
+      ],
+      "hybrid_rank": 17,
+      "rank": null,
+      "answer": "Les pneus doivent être permutés aux intervalles recommandés (selon le calendrier d'entretien périodique) pour assurer une usure plus uniforme et une durée de vie optimale des pneus. (2017-F-150-Owners-Manual-French.pdf, p.420)",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "checked and adjusted to the\nvehicle requirements.\nRotating your tires at the\nrecommended interval (as\nindicated in the Scheduled\nMaintenance chapter) will help\nyour tires wear more evenly,\nproviding better tire performance\nand longer tire life.\nRear-wheel drive vehicles and\nfour-wheel drive vehicles (front\ntires at left of diagram)\nE142548\nSometimes irregular tire wear can\nbe corrected by rotating the tires.\n365\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nWheels and Tires",
+        "roulement ou des flancs. Si vous\nobservez ou suspectez une\ndétérioration, faites contrôler le\npneu par un professionnel. Les\npneus risquent davantage d'être\nendommagés en conduite hors\nroute. Il est donc recommandé de\nles inspecter après ce genre\nd'utilisation.\nVieillissement\nAVERTISSEMENTS\nLes pneus se dégradent au fil\ndu temps, en fonction de\ndivers facteurs qu'ils subissent au\ncours de leur durée de vie utile,\ntels que la température, les\nconditions d'entreposage ou\nl'utilisation (charge, vitesse,\npression de gonflage, etc.).\nEn général, les pneus doivent\nêtre remplacés tous les six\nans peu importe l'usure de la\nbande de roulement, même s'ils\nn'ont pas été utilisés. T outefois,\nla chaleur des climats chauds ou\nles chargements lourds et\nfréquents peuvent accélérer la\ndétérioration et vous obliger à\nremplacer plus fréquemment les\npneus.\nVous devez remplacer votre\npneu de secours lorsque vous\nremplacez les pneus normaux ou\naprès six ans en raison de l'âge du",
+        "Nota : Il est possible que votre\nvéhicule soit muni d'une roue de\nsecours de taille différente de celle\ndes autres roues du véhicule. Une\nroue de secours de taille différente\nsignifie que la marque, la taille ou\nl'apparence du pneu ou de la jante\ndiffère de celle fournie en première\nmonte. Si votre véhicule est équipé\nd'une roue de secours de taille\ndifférente de celle des autres roues,\nelle est destinée uniquement à un\nusage temporaire et ne doit pas\nêtre utilisée pour la permutation\ndes pneus.\nNota : Une fois vos pneus\npermutés, la pression de gonflage\ndoit être vérifiée et corrigée selon\nles valeurs prescrites pour votre\nvéhicule.\nLa permutation des pneus aux\nintervalles recommandés (selon\nle calendrier d'entretien\npériodique) assure une usure plus\nuniforme et une durée de vie\noptimale des pneus.\nVéhicules à propulsion arrière et\nvéhicules à quatre roues motrices\n(pneus avant à gauche du\nschéma)\nE142548\nIl peut être possible de corriger\nune usure irrégulière des pneus en\neffectuant une permutation des",
+        "Lors du gonflage des pneus\nLorsque vous gonflez les pneus (à une\nstation-service ou dans votre garage, par\nexemple), le système de surveillance de\nla pression des pneus peut ne pas réagir\nimmédiatement.\nIl faut parfois jusqu'à deux minutes de\nconduite à plus de 32 km/h (20 mph) pour\nque le témoin s'éteigne après avoir gonflé\nvos pneus à la pression de gonflage\nrecommandée.\nIncidence de la température sur la\npression des pneus\nLe système de surveillance de la pression\ndes pneus surveille la pression de chaque\npneu. En conduite normale, la pression de\ngonflage des pneus d'une voiture de\ntourisme peut augmenter d'environ 14 à\n28 kPa (2 à 4 lb/po²) après un premier\ndémarrage. Si le véhicule est stationné à\nl'extérieur pendant la nuit et que la\ntempérature ambiante est\nconsidérablement plus basse que celle du\njour, la pression des pneus peut diminuer\nd'environ 21 kPa (3 lb/po²) si la\ntempérature ambiante chute de 17 °C",
+        "Périodicité d'entretien normale\nÀ chaque intervalle de vidange d'huile, comme il est indiqué à l'écran d'information\n*\n.Vidangez l'huile moteur et remplacez le filtre à huile.\n*\nPermutez les pneus, vérifiez leur usure et mesurez la profondeur des sculptures.\nEffectuez une inspection multipoint (recommandé).\nVérifiez le niveau d'huile de la boîte de vitesses automatique (à l'aide de la jauge d'huile,\nselon l'équipement). Consultez votre concessionnaire pour connaître les exigences.\nVérifiez les plaquettes, les segments, les disques, les tambours, les garnitures et les\nflexibles de frein ainsi que le frein de stationnement.\nVérifiez la solidité du circuit de refroidissement du moteur et les flexibles.\nVérifiez le circuit d'échappement et les écrans pare-chaleur.\nVérifiez le pont avant et les joints de cardan. Lubrifiez s'ils sont munis de graisseurs\n(véhicules à quatre roues motrices).",
+        "pneus.\nVous devez remplacer votre\npneu de secours lorsque vous\nremplacez les pneus normaux ou\naprès six ans en raison de l'âge du\npneu, même s'il n'a pas été utilisé.\n412\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nJantes et pneus"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 368,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p368_c1",
+          "rerank_score": -0.172
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 415,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p415_c1",
+          "rerank_score": -1.4393
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 420,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p420_c0",
+          "rerank_score": -2.2527
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 426,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p426_c1",
+          "rerank_score": -2.78
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 624,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p624_c0",
+          "rerank_score": -3.001
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 415,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p415_c2",
+          "rerank_score": -3.0712
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2129.8,
+        "rerank_ms": 4671.5,
+        "ttft_ms": 10659.1,
+        "generation_ms": 19267.9,
+        "total_ms": 26069.3
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-French_p420_c0"
+      ],
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.7364972106786681,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "g07",
+      "question": "How do I check the engine oil level?",
+      "language": "en",
+      "category": "procedure",
+      "expect_refusal": false,
+      "reference_answer": "Open the hood, remove the dipstick and wipe it with a clean, lint-free cloth, reinsert it and remove it again to read the level. The oil level must be between the minimum and maximum marks; if it is at the minimum mark, add oil immediately.",
+      "reference_contexts": [
+        "5. Open the hood. See Opening and Closing the Hood (page 317). 6. Remove the dipstick and wipe it with a clean, lint-free cloth. See Under Hood Overview (page 319). 7. Replace the dipstick and remove it again to check the oil level. See Engine Oil Dipstick (page 322). 8. Make sure that the oil level is between the maximum and minimum marks. If the oil level is at the minimum mark, add oil immediately."
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "To check the engine oil level on a Ford F-150 2017, follow these steps:\n\n1. Make sure the parking brake is on and the transmission is in park (P) or neutral (N) (2017-F-150-Owners-Manual-English.pdf, p.325).\n2. Run the engine until it reaches normal operating temperature.\n3. Make sure that your vehicle is on level ground.\n4. Switch the engine off and wait 15 minutes for the oil to drain into the oil pan.\n5. Open the hood (2017-F-150-Owners-Manual-English.pdf, p.317).\n6. Remove the dipstick and wipe it with a clean, lint-free cloth (2017-F-150-Owners-Manual-English.pdf, p.325).\n7. Replace the dipstick and remove it again to check the oil level (2017-F-150-Owners-Manual-English.pdf, p.325).\n8. Make sure that the oil level is between the maximum and minimum marks (2017-F-150-Owners-Manual-English.pdf, p.325). If the oil level is at the minimum mark, add oil immediately (2017-F-150-Owners-Manual-English.pdf, p.325).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "ENGINE OIL DIPSTICK\nE161560\nA B\nMIN A\nMAXB\nENGINE OIL CHECK\nT o check the engine oil level consistently\nand accurately, do the following:\n1. Make sure the parking brake is on. Make\nsure the transmission is in park (P) or\nneutral (N).\n2. Run the engine until it reaches normal\noperating temperature.\n3. Make sure that your vehicle is on level\nground.\n4. Switch the engine off and wait 15\nminutes for the oil to drain into the oil\npan. Checking the engine oil level too\nsoon after you switch the engine off\nmay result in an inaccurate reading.\n5. Open the hood. See \nOpening and\nClosing the Hood (page 317).\n6. Remove the dipstick and wipe it with\na clean, lint-free cloth. See Under\nHood Overview (page 319).\n7. Replace the dipstick and remove it\nagain to check the oil level. See\nEngine Oil Dipstick\n (page 322).\n8. Make sure that the oil level is between\nthe maximum and minimum marks. If\nthe oil level is at the minimum mark,\nadd oil immediately. See \nCapacities\nand Specifications (page 388).",
+        "Only use oils certified for gasoline engines\nby the American Petroleum Institute (API).\nAn oil with this trademark symbol\nconforms to the current engine and\nemission system protection standards and\nfuel economy requirements of the\nInternational Lubricants Specification\nAdvisory Committee (ILSAC).\nT o top up the engine oil level do the\nfollowing:\n1. Clean the area surrounding the engine\noil filler cap before you remove it.\n2. Remove the engine oil filler cap. See\nUnder Hood Overview\n (page 319).\nTurn it counterclockwise and remove\nit.\n3. Add engine oil that meets Ford\nspecifications. See Capacities and\nSpecifications (page 388). You may\nhave to use a funnel to pour the engine\noil into the opening.\n4. Recheck the oil level.\n5. If the oil level is correct, replace the\ndipstick and make sure it is fully seated.\n6. Replace the engine oil filler cap. Turn\nit clockwise until you feel a strong\nresistance.\nNote: Do not add oil further than the\nmaximum mark. Oil levels above the\nmaximum mark may cause engine damage.\nNote: Make sure you install the oil filler cap\ncorrectly."
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 325,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p325_c0",
+          "rerank_score": 10.6973
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 326,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p326_c0",
+          "rerank_score": 7.8672
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2121.6,
+        "rerank_ms": 3962.3,
+        "ttft_ms": 8216.0,
+        "generation_ms": 56705.9,
+        "total_ms": 62789.9
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p325_c0"
+      ],
+      "faithfulness": 0.875,
+      "answer_relevancy": 0.8291207821165547,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g08",
+      "question": "Comment démarrer le véhicule avec des câbles et une batterie d'appoint ?",
+      "language": "fr",
+      "category": "procedure",
+      "expect_refusal": false,
+      "reference_answer": "Branchez le câble positif (+) sur la borne positive de la batterie déchargée puis sur la borne positive de la batterie d'appoint ; branchez le câble négatif (-) sur la borne négative de la batterie d'appoint, puis faites le dernier branchement sur une pièce métallique exposée du moteur du véhicule en panne, loin de la batterie et du circuit d'injection. Démarrez ensuite le véhicule de secours.",
+      "reference_contexts": [
+        "1. Branchez le câble de démarrage positif (+) à la borne positive (+) de la batterie déchargée. 2. Branchez l'autre extrémité du câble positif (+) à la borne positive (+) de la batterie d'appoint. 3. Branchez le câble négatif (-) à la borne négative (-) de la batterie d'appoint. 4. Effectuez le dernier branchement du câble négatif (-) à une pièce métallique exposée du moteur du véhicule en panne, à bonne distance de la batterie et du circuit d'injection, ou branchez le câble négatif (-) à un point de connexion de masse, si disponible."
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "Branchez le câble de démarrage positif (+) à la borne positive (+) de la batterie déchargée du véhicule en panne (2017-F-150-Owners-Manual-French.pdf, p.342).\nBranchez l'autre extrémité du câble positif (+) à la borne positive (+) de la batterie d'appoint (2017-F-150-Owners-Manual-French.pdf, p.342).\nBranchez le câble négatif (-) à la borne négative (-) de la batterie d'appoint (2017-F-150-Owners-Manual-French.pdf, p.342).\nEffectuez le dernier branchement du câble négatif (-) à une pièce métallique exposée du moteur du véhicule en panne, à bonne distance de la batterie et du circuit d'injection, ou branchez le câble négatif (-) à un point de connexion de masse, si disponible (2017-F-150-Owners-Manual-French.pdf, p.342).\nDémarrez le moteur du véhicule de secours et faites-le tourner à un régime modéré ou appuyez délicatement sur l'accélérateur pour conserver le régime du moteur entre 2 000 et 3 000 tr/min, comme l'indique le compte-tours (2017-F-150-Owners-Manual-French.pdf, p.342).\nFaites démarrer le moteur du véhicule en panne (2017-F-150-Owners-Manual-French.pdf, p.342).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "4\n2\n1\n3\nE142664\n1. Branchez le câble de démarrage\npositif (+) à la borne positive (+) de la\nbatterie déchargée.\n2. Branchez l'autre extrémité du câble\npositif (+) à la borne positive (+) de la\nbatterie d'appoint.\n3. Branchez le câble négatif (-) à la borne\nnégative (-) de la batterie d'appoint.\n4. Effectuez le dernier branchement du\ncâble négatif (-) à une pièce métallique\nexposée du moteur du véhicule en\npanne, à bonne distance de la batterie\net du circuit d'injection, ou branchez le\ncâble négatif (-) à un point de\nconnexion de masse, si disponible.\nDémarrage-secours\n1. Démarrez le moteur du véhicule de\nsecours et faites-le tourner à un régime\nmodéré ou appuyez délicatement sur\nl'accélérateur pour conserver le régime\ndu moteur entre 2 000 et 3 000 tr/min,\ncomme l'indique le compte-tours.\n2. Faites démarrer le moteur du véhicule\nen panne.\n3. Une fois le véhicule en panne démarré,",
+        "1. Débranchez le câble de démarrage\nnégatif (-) de la batterie du véhicule en\npanne.\n2. Débranchez le câble de démarrage de\nla borne négative (-) de la batterie\nd'appoint.\n3. Débranchez le câble de démarrage de\nla borne positive (+) de la batterie\nd'appoint.\n4. Débranchez le câble de démarrage de\nla borne positive (+) de la batterie du\nvéhicule en panne.\n5. Laissez le moteur tourner au ralenti\npendant au moins une minute.\nSYSTÈME D’ALERTE APRÈS\nIMPACT\nLe système allume les clignotants et fait\nretentir l'avertisseur sonore (par\nintermittence) après une collision\nsuffisamment grave pour déployer un sac\ngonflable (avant, latéral, rideau gonflable\nlatéral ou système de sécurité au pavillon)\nou déclencher les tendeurs de ceinture de\nsécurité.\nL'avertisseur sonore et les clignotants\ns'éteignent lorsque :\n• vous appuyez sur le bouton des feux\nde détresse;"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 342,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p342_c0",
+          "rerank_score": 7.1688
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 343,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p343_c0",
+          "rerank_score": 6.1145
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2116.3,
+        "rerank_ms": 4071.0,
+        "ttft_ms": 8166.3,
+        "generation_ms": 81795.2,
+        "total_ms": 87982.7
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-French_p342_c0"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7513107483805667,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g09",
+      "question": "How do I change a flat tire?",
+      "language": "en",
+      "category": "procedure",
+      "expect_refusal": false,
+      "reference_answer": "Place the jack at the jacking point next to the flat tire and raise the wheel off the ground, remove the lug nuts with the lug wrench, fit the spare with the valve stem facing outward and reinstall the lug nuts snugly, lower the wheel, then remove the jack and fully tighten the lug nuts in the order shown.",
+      "reference_contexts": [
+        "1. Place the vehicle jack at the jacking point next to the tire you are changing. Turn the jack handle clockwise until the wheel is completely off the ground. 2. Remove the lug nuts with the lug wrench. 3. Replace the flat tire with the spare tire, making sure the valve stem is facing outward. Reinstall the lug nuts until the wheel is snug against the hub. Do not fully tighten the lug nuts until the wheel has been lowered. 4. Lower the wheel by turning the jack handle counterclockwise. 5. Remove the vehicle jack and fully tighten the lug nuts in the order shown."
+      ],
+      "hybrid_rank": 2,
+      "rank": 1,
+      "answer": "To change a flat tire on a 2017 Ford F-150, follow these steps:\n\n1. Place the vehicle jack at the specified location next to the tire you are changing (2017-F-150-Owners-Manual-English.pdf, p.380).\n2. Turn the jack handle clockwise until the wheel is completely off the ground (2017-F-150-Owners-Manual-English.pdf, p.380).\n3. Remove the lug nuts with the lug wrench (2017-F-150-Owners-Manual-English.pdf, p.380).\n4. Replace the flat tire with the spare tire, making sure the valve stem is facing outward (2017-F-150-Owners-Manual-English.pdf, p.380).\n5. Reinstall the lug nuts until the wheel is snug against the hub. Do not fully tighten the lug nuts until the wheel has been lowered (2017-F-150-Owners-Manual-English.pdf, p.380).\n6. Lower the wheel by turning the jack handle counterclockwise (2017-F-150-Owners-Manual-English.pdf, p.380).\n7. Remove the vehicle jack and fully tighten the lug nuts in the order shown (2017-F-150-Owners-Manual-English.pdf, p.380).\n8. Stow the flat tire (2017-F-150-Owners-Manual-English.pdf, p.380).\n9. Stow the vehicle jack and lug wrench. Make sure the jack is fastened securely before you drive (2017-F-150-Owners-Manual-English.pdf, p.380).\n10. Unblock the wheels (2017-F-150-Owners-Manual-English.pdf, p.380).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "Rear Jacking Points\nE166718\nNote: Jack at the specified locations to\navoid damage to the vehicle.\n1. Place the vehicle jack at the jacking\npoint next to the tire you are changing.\nTurn the jack handle clockwise until\nthe wheel is completely off the ground.\n2. Remove the lug nuts with the lug\nwrench.\n3. Replace the flat tire with the spare tire,\nmaking sure the valve stem is facing\noutward. Reinstall the lug nuts until the\nwheel is snug against the hub. Do not\nfully tighten the lug nuts until the wheel\nhas been lowered.\n4. Lower the wheel by turning the jack\nhandle counterclockwise.\n5. Remove the vehicle jack and fully\ntighten the lug nuts in the order shown.\nSee \nTechnical Specifications (page\n380).\n6. Stow the flat tire. See the Stowing the\nFlat or Spare Tire.\n7. Stow the vehicle jack and lug wrench.\nMake sure the jack is fastened securely\nbefore you drive. See Stowing the\nVehicle Jack and T ool Bag.\n8. Unblock the wheels.\nE166719\n1\n3\n5\n4\n6\n2\nStowing the Flat or Spare Tire",
+        "Nota : Le témoin du système de\nsurveillance de la pression des pneus\ns'allume lorsque la roue de secours est\nutilisée. Pour rétablir toutes les fonctions\ndu système de surveillance de la pression\ndes pneus, les quatre roues du véhicule\nmunies d'un capteur de pression doivent\nêtre montées sur le véhicule.\nSi une crevaison se produit en cours de\nroute, ne freinez pas brusquement. Freinez\nplutôt graduellement pour ralentir. T enez\nfermement le volant et dirigez-vous\nlentement et avec prudence sur\nl'accotement.\nFaites réparer ou remplacer le pneu crevé\npar un concessionnaire autorisé pour\nprévenir les dommages au capteur du\nsystème de surveillance de la pression des\npneus \n Voir Système de surveillance de\nla pression des pneus (page 419).\nRemplacez la roue de secours par une roue\nnormale dès que possible. Lorsque vous\nfaites réparer ou remplacer un pneu à plat,\ndemandez à votre concessionnaire\nautorisé de vérifier l'état du capteur du\nsystème de surveillance de pression des\npneus.",
+        "8. Unblock the wheels.\nE166719\n1\n3\n5\n4\n6\n2\nStowing the Flat or Spare Tire\nNote: Failure to follow the spare tire\nstowage instructions may result in failure of\nthe cable or loss of the spare tire.\n1. Lay the tire on the ground with the\nvalve stem facing up.\n2. Slide the wheel partially under the\nvehicle and install the retainer through\nthe wheel center. Pull on the cable to\nalign the components at the end of the\ncable.\n3. Turn the jack handle clockwise until\nthe tire is raised to its stowed position\nunderneath the vehicle. The effort to\nturn the jack handle increases\nsignificantly and the spare tire carrier\nratchets or slips when the tire is raised\nto the maximum tightness. Tighten to\n377\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nWheels and Tires",
+        "pneus, faites remplacer le pneu\nendommagé et remonter la roue sur votre\nvéhicule.\nSi vous croyez que le système ne\nfonctionne pas correctement\nLa principale fonction du système de\nsurveillance de la pression des pneus\nconsiste à signaler que vos pneus sont\nsous-gonflés. Le système peut aussi vous\naviser s'il n'est plus en mesure de\nfonctionner correctement. Consultez le\ntableau suivant pour obtenir des\nrenseignements sur le système de\nsurveillance de pression des pneus.\n421\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nJantes et pneus",
+        "5. Recommencez ces opérations\npour chaque pneu, sans oublier la\nroue de secours.\nNota : La pression de gonflage de\ncertains pneus de secours est plus\nélevée que celle des autres pneus.\nDans le cas de mini-pneus de\nsecours de type T, consultez les\nrenseignements au sujet des\nensembles jantes et pneus de\nsecours différents pour obtenir une\ndescription. Rangez le pneu et\nmaintenez une pression de 4,15 bar\n(60 lb/po²)\n. Dans le cas de pneus\nde secours de taille normale et\ndifférents, consultez les\nrenseignements au sujet des\nensembles jantes et pneus de\nsecours différents pour obtenir une\ndescription. Rangez la roue et\nmaintenez-la à la pression de\ngonflage avant ou arrière (la plus\nélevée des deux) comme l'indique\nl'étiquette d'homologation de\nsécurité ou l'étiquette des pneus.\n6. Assurez-vous visuellement de\nl'absence de clous ou d'autres\nobjets logés dans le pneu qui\npourraient percer le pneu et\ncauser une fuite d'air.\n7. Vérifiez aussi la présence",
+        "AVERTISSEMENTS\nPour réduire le risque de\nblessures graves lorsque vous\nmontez des pneus et des roues de\nremplacement, vous ne devez pas\ndépasser la pression maximale\nindiquée sur le flanc du pneu pour\nloger les talons sans prendre les\nmesures additionnelles\nénumérées ci-dessous. Si les\ntalons ne se positionnent pas\ncorrectement à la pression\nmaximale précisée, lubrifiez les\ntalons de nouveau et réessayez.\nLorsque vous gonflez le pneu\nà une pression de montage\nqui dépasse de \n1,38 bar\n(20 lb/po²) maximum la pression\nmaximale indiquée sur le flanc du\npneu, prenez les mesures\nsuivantes pour protéger la\npersonne qui monte le pneu :\n1. Assurez-vous que la taille\ndu pneu et de la jante est\nappropriée.\n2. Lubrifiez de nouveau le\ntalon du pneu et la zone de\nlogement du talon sur la jante.\n3. T enez-vous à au moins\n3,66 m (12 ft)\n de l'ensemble\njante et pneu.\n4. Portez des lunettes de\nprotection et un protecteur\nantibruit.\nAVERTISSEMENTS\nPour une pression de\nmontage qui dépasse de plus"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 380,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p380_c0",
+          "rerank_score": 2.2617
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 429,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p429_c0",
+          "rerank_score": 0.4346
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 380,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p380_c1",
+          "rerank_score": -0.5359
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 424,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p424_c1",
+          "rerank_score": -0.5549
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 414,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p414_c0",
+          "rerank_score": -0.8314
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 417,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p417_c0",
+          "rerank_score": -0.998
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2114.6,
+        "rerank_ms": 4055.2,
+        "ttft_ms": 10630.5,
+        "generation_ms": 107388.1,
+        "total_ms": 113557.9
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p380_c0",
+        "2017-F-150-Owners-Manual-English_p380_c1"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.799754090082793,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g10",
+      "question": "What does it mean when the battery warning light comes on while driving?",
+      "language": "en",
+      "category": "symptom",
+      "expect_refusal": false,
+      "reference_answer": "It indicates a malfunction. Switch off all unnecessary electrical equipment and have the system checked by an authorized dealer immediately.",
+      "reference_contexts": [
+        "Battery If it illuminates while driving, it indicates a malfunction. Switch off all unnecessary electrical equipment and have the system checked by an authorized dealer immediately."
+      ],
+      "hybrid_rank": null,
+      "rank": null,
+      "answer": "The battery warning light coming on while driving indicates a potential issue with the charging system or the battery itself. Check that the battery is not defective and that the alternator is functioning properly. Have the system checked immediately by an authorized dealer (2017-F-150-Owners-Manual-English.pdf, p.109).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "If it illuminates when you are driving, check\nthat you do not have the parking brake\nengaged. If you do not have the parking\nbrake engaged, this indicates low brake\nfluid level or a brake system malfunction.\nHave the system checked immediately by\nan authorized dealer.\nWARNING\nDriving your vehicle with the warning\nlamp on is dangerous. A significant\ndecrease in braking performance\nmay occur. It will take you longer to stop\nyour vehicle. Have your vehicle checked by\nyour authorized dealer immediately. Driving\nextended distances with the parking brake\nengaged can cause brake failure and the\nrisk of personal injury.\nCheck 4X4 (If Equipped)\nIlluminates with the message\nCHECK 4X4 when a four-wheel\ndrive fault is present. See \nUsing\nFour-Wheel Drive (page 193).\nCruise Control (If Equipped)\nE71340\nIlluminates gray or green when\nyou switch this feature on. See\nUsing Cruise Control\n (page\n224).\nDirection Indicator\nIlluminates when the left or right\nturn signal or the hazard warning\nflasher is turned on. If the\nindicators stay on or flash faster, check for",
+        "Bas niveau de carburant\nCe témoin s'allume lorsque le\nniveau de carburant est bas ou\nque le réservoir de carburant est\npresque vide. Faites le plein dès que\npossible.\nAvertissement de faible pression\nde gonflage\nCe témoin s'allume lorsque la\npression de gonflage des pneus\nest basse. S'il demeure allumé\nlorsque le moteur tourne ou durant la\nconduite, vérifiez la pression des pneus dès\nque possible.\nIl s'allume aussi momentanément lorsque\nle contact est établi pour confirmer que le\ntémoin fonctionne. S'il ne s'allume pas à\nl'établissement du contact, ou s'il\ncommence à clignoter à tout moment,\nfaites vérifier le circuit par votre\nconcessionnaire autorisé.\nFeux de stationnement\nCe témoin s'allume lorsque vous\nallumez les feux de\nstationnement.\nAnomalie du groupe\nmotopropulseur / Puissance\nréduite / Commande électronique\nde l'accélérateur\nCe témoin s'allume lorsque le\nsystème a détecté une anomalie\ndans le groupe motopropulseur\nou dans la traction intégrale. Contactez un",
+        "For 2WD vehicles\nE183740\nTurn the control to ON.\nE163170\nOnce the indicator light\nilluminates in the information\ndisplay, both rear wheel axle\nshafts will be locked together providing\nadded traction.\nIf the indicator does not come on, or the\nindicator turns off while driving, one of the\nfollowing has occurred:\n• The vehicle speed is too high.\n• The left and right rear wheel speed\ndifference is too high during an\nengagement attempt.\n• The system has malfunctioned and is\naccompanied by CHECK LOCKING\nDIFFERENTIAL in the information\ndisplay. See your authorized Ford\ndealer for assistance.\n202\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nRear Axle"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 109,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p109_c0",
+          "rerank_score": 1.6453
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 123,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p123_c0",
+          "rerank_score": 0.5629
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 205,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p205_c0",
+          "rerank_score": -2.2176
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2094.2,
+        "rerank_ms": 4458.6,
+        "ttft_ms": 9391.6,
+        "generation_ms": 14531.9,
+        "total_ms": 21084.8
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p109_c0"
+      ],
+      "faithfulness": 0.2,
+      "answer_relevancy": 0.9999999999999999,
+      "context_precision": 0.0,
+      "context_recall": 0.5
+    },
+    {
+      "id": "g11",
+      "question": "Le message indiquant que le circuit de charge doit être réparé s'affiche, que dois-je faire ?",
+      "language": "fr",
+      "category": "symptom",
+      "expect_refusal": false,
+      "reference_answer": "Le circuit de charge doit être réparé : si le témoin reste allumé ou continue de s'allumer, contactez un concessionnaire autorisé dès que possible.",
+      "reference_contexts": [
+        "Le circuit de charge doit être réparé. Si ce témoin reste allumé ou continue de s'allumer, contactez un concessionnaire autorisé dès que possible."
+      ],
+      "hybrid_rank": 2,
+      "rank": 1,
+      "answer": "Le circuit de charge doit être réparé. Contactez un concessionnaire autorisé dès que possible.\n(2017-F-150-Owners-Manual-French.pdf, p.145)",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "de la batterie est faible. Coupez le contact le plus rapidement\npossible pour protéger la batterie. Ce message s'efface une\nfois que vous avez redémarré le véhicule et que l'état de\ncharge de la batterie est rétabli. Mettre hors tension toutes\nles charges électriques inutiles permettra à la batterie de\nrécupérer rapidement sa pleine charge.\nCouper courant pour\néconom. la batterie\nLe circuit de charge doit être réparé. Si le témoin reste allumé\nou ne cesse de s'allumer, contactez un concessionnaire\nautorisé dès que possible.\nCircuit de charge Serv.\nbientôt\nLe circuit de charge doit être réparé. Contactez un concessionnaire autorisé dès que possible.\nCircuit de charge Serv.\nimmédiat\nLe système de gestion de batterie détermine que la charge\nde la batterie est faible. Coupez le contact dès que possible\npour protéger la batterie. Ce message s'efface une fois que\nvous avez redémarré le véhicule et que l'état de charge de la\nbatterie est rétabli.\nÉtat de charge de la\nbatterie bas\n142\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing",
+        "Alarme et sécurité\nMesure à prendreMessage\nL'alarme s'est déclenchée du fait d'une entrée non autorisée.\nVoir Alarme antivol (page 86).\nAlarme véhicule Pour\narrêter l'alarme,\ndémarrer le véhicule\nBatterie et circuit de charge\nMesure à prendreMessage\nLe circuit de charge doit être réparé. Si ce témoin reste allumé\nou continue de s'allumer, contactez un concessionnaire\nautorisé dès que possible.\nVérifier circuit de charge\nLe système de gestion de batterie détecte une condition\nprolongée de tension faible. Votre véhicule désactive diverses\nfonctions pour protéger la batterie. Mettre hors tension autant\nde charges électriques que possible dans les plus brefs délais\nafin d'améliorer la tension de circuit. Lorsque la tension du\nsystème est rétablie, les fonctions désactivées sont de\nnouveau disponibles.\nBatterie faible Arrêt\nprovisoire des fonctions\nLe système de gestion de batterie détermine que la charge\nde la batterie est faible. Coupez le contact le plus rapidement\npossible pour protéger la batterie. Ce message s'efface une",
+        "A message may appear in the information\ndisplays to alert you that battery\nprotection actions are active. These\nmessages are only for notification that an\naction is taking place, and not intended to\nindicate an electrical problem or that the\nbattery requires replacement.\nAfter battery replacement, or in some\ncases after charging the battery with an\nexternal charger, the battery management\nsystem requires eight hours of vehicle sleep\ntime to relearn the battery state of charge.\nDuring this time your vehicle must remain\nfully locked with the ignition switched off.\nNote: Prior to relearning the battery state\nof charge, the battery management system\nmay temporarily disable some electrical\nsystems.\nElectrical Accessory Installation\nT o make sure the battery management\nsystem works correctly, do not connect an\nelectrical device ground connection\ndirectly to the battery negative post. This\ncan cause inaccurate measurements of\nthe battery condition and potential\nincorrect system operation.\nNote: If you add electrical accessories or\ncomponents to the vehicle, it may adversely\naffect battery performance and durability.\nThis may also affect the performance of\nother electrical systems in the vehicle.\nCHECKING THE WIPER\nBLADES\nE142463\nRun the tip of your fingers over the edge of",
+        "Un message peut s'afficher dans l'écran\nd'information pour vous avertir que les\nmesures de protection de la batterie sont\nactives. Ces messages servent uniquement\nà indiquer qu'une action est en cours et ne\nsont pas destinés à indiquer un problème\nélectrique ou que la batterie doit être\nremplacée.\nAprès le remplacement de la batterie, ou\ndans certains cas après avoir chargé la\nbatterie à l'aide d'un chargeur externe, le\nsystème de gestion de batterie (BMS)\nexige huit heures de temps de sommeil du\nvéhicule pour réapprendre l'état de charge\nde la batterie. Pendant ce temps, votre\nvéhicule doit rester entièrement verrouillé\navec le contact coupé.\nNota : Avant de réapprendre l'état de\ncharge de la batterie, le système de gestion\nde batterie peut temporairement désactiver\ncertains systèmes électriques.\nInstallation des accessoires\nélectriques\nPour préserver le bon fonctionnement du\nsystème de gestion de batterie (BMS), ne\nbranchez pas la masse d'un appareil\nélectrique directement sur la borne\nnégative de la batterie. Ceci peut fausser\nles mesures de diagnostic de l'état de la\nbatterie et provoquer le mauvais\nfonctionnement du système.",
+        "Vidange du liquide de\nrefroidissement\nConformément au guide d'entretien\npériodique, le liquide de refroidissement\ndoit être vidangé à des intervalles de\nkilométrage spécifiques. Ajoutez du liquide\nde refroidissement du moteur prédilué\nconforme aux spécifications. Voir\nCapacités et spécifications (page 435).\nRefroidissement à protection\ntotale\nLa fonction de protection totale vous\npermet de conduire temporairement votre\nvéhicule avant l'apparition de dommages\nplus importants. Les distances que le\n« circuit à protection totale » permet de\nparcourir varient en fonction de la\ntempérature ambiante, de la charge du\nvéhicule et des conditions routières.\nFonctionnement du circuit de\nrefroidissement à protection totale\nSi le moteur commence à surchauffer, le\nthermomètre de liquide de refroidissement\npasse dans la zone rouge :\nUn témoin d'avertissement\ns'allume et un message\nd'avertissement peut s'afficher\nsur l'écran d'information.\nSi le moteur atteint une température de\nsurchauffe prédéterminée, il passe\nautomatiquement à un mode de\nfonctionnement avec alternance des",
+        "bloquer. Si le véhicule tracte une\nremorque plus lourde, il peut être\nimpossible de bloquer les roues de la\nremorque même au réglage de gain\nmaximal de 10.\nExplication des messages\nd'avertissement de l'écran\nd'information\nNota : Un concessionnaire autorisé peut\ndiagnostiquer la commande de frein de\nremorque pour déterminer exactement\nl'anomalie qui s'est produite sur la\nremorque. Cependant, votre garantie Ford\nne couvre pas ce diagnostic si l'anomalie\nprovient de la remorque.\nUn message indiquant une anomalie du\nmodule de frein de remorque peut\ns'afficher en réponse à des anomalies\ndétectées par la commande de frein de\nremorque, accompagné d'un seul signal\nsonore. Lorsque ce message s'affiche,\nfaites diagnostiquer et réparer votre\nvéhicule par un concessionnaire autorisé\ndès que possible. La commande pourra\ncontinuer de fonctionner, mais les\nperformances pourront être dégradées.\nUn message indiquant une anomalie de\ncâblage de la remorque peut s'afficher en\ncas de court-circuit sur le fil de sortie de"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 145,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p145_c1",
+          "rerank_score": 1.5748
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 145,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p145_c0",
+          "rerank_score": 1.0332
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 334,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p334_c0",
+          "rerank_score": -0.2786
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 382,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p382_c0",
+          "rerank_score": -0.5302
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 376,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p376_c0",
+          "rerank_score": -1.0781
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 324,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p324_c2",
+          "rerank_score": -1.6027
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2306.4,
+        "rerank_ms": 5586.4,
+        "ttft_ms": 12543.2,
+        "generation_ms": 15518.3,
+        "total_ms": 23411.3
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-French_p145_c1",
+        "2017-F-150-Owners-Manual-French_p145_c0"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7891559963120782,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g12",
+      "question": "What should I do if the engine does not start after three attempts?",
+      "language": "en",
+      "category": "symptom",
+      "expect_refusal": false,
+      "reference_answer": "Wait 10 seconds, then fully press the brake pedal, move the transmission selector lever to P, fully press the accelerator pedal and hold it there, and start the engine.",
+      "reference_contexts": [
+        "Failure to Start If you cannot start the engine after three attempts, wait 10 seconds and follow this procedure: 1. Fully press the brake pedal. 2. Move the transmission selector lever to position P. 3. Fully press the accelerator pedal and hold it there. 4. Start the engine."
+      ],
+      "hybrid_rank": 2,
+      "rank": 1,
+      "answer": "If the engine does not start after three attempts, wait 10 seconds and follow this procedure:\n1. Fully press the brake pedal. (2017-F-150-Owners-Manual-English.pdf, p.174)\n2. Move the transmission selector lever to position P. (2017-F-150-Owners-Manual-English.pdf, p.174)\n3. Fully press the accelerator pedal and hold it there. (2017-F-150-Owners-Manual-English.pdf, p.174)\n4. Start the engine. (2017-F-150-Owners-Manual-English.pdf, p.174)",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "Failure to Start\nIf you cannot start the engine after three\nattempts, wait 10 seconds and follow this\nprocedure:\n1. Fully press the brake pedal.\n2. Move the transmission selector lever\nto position \nP.\n3. Fully press the accelerator pedal and\nhold it there.\n4. Start the engine.\nAutomatic Engine Shutdown\nIf your vehicle is equipped with a keyless\nignition, it has a feature that automatically\nshuts down the engine if it has been idling\nfor an extended period. The ignition also\nturns off in order to save battery power.\nBefore the engine shuts down, a message\nappears in the information display showing\na timer counting down from 30 seconds.\nIf you do not intervene within 30 seconds,\nthe engine shuts down. Another message\nappears in the information display to\ninform you that the engine has shut down\nin order to save fuel. Start your vehicle as\nyou normally do.\nAutomatic Engine Shutdown Override\nNote: You cannot permanently switch off\nthe automatic engine shutdown feature.\nWhen you switch it off temporarily, it turns\non at the next ignition cycle.\nYou can stop the engine shutdown, or reset\nthe timer, at any point before the",
+        "sans la présence d'une clé dans le véhicule.\nLorsque le moteur a démarré, il tourne tant\nque vous maintenez le bouton de\ndémarrage enfoncé, même si le système\nne détecte aucune clé valide. Si vous\nouvrez et fermez une porte lorsque le\nmoteur tourne, le système cherche une clé\nvalide. Vous ne pouvez pas redémarrer le\nmoteur si le système ne détecte aucune\nclé valide dans les 20 secondes.\nDémarrage impossible\nSi le moteur refuse de démarrer après trois\ntentatives, attendez 10 secondes et suivez\nla procédure ci-après :\n1. Appuyez à fond sur la pédale de frein.\n2. Placez le levier sélecteur en position\nde stationnement (\nP).\n3. Enfoncez complètement la pédale\nd'accélérateur et maintenez-la dans\ncette position.\n4. Démarrez le moteur.\nArrêt automatique du moteur\nSi votre véhicule est équipé d'un allumage\nsans clé, une fonction coupe\nautomatiquement le moteur s'il a tourné\nau ralenti durant une période prolongée.\nLe contact est également coupé pour\néviter de décharger la batterie. L'écran",
+        "3. Remove your foot from the brake pedal\nand press the ST ART/STOP button\nto switch off the ignition.\n4. You can either attempt to start the\nengine by pressing the brake pedal and\nthe \nST ART/STOP button, or switch\non the ignition only by pressing the\nST ART/STOP\n button without\npressing the brake pedal. Both ways\nre-enable the fuel system.\nNote: When you try to restart your vehicle\nafter a fuel shutoff, the vehicle makes sure\nthat various systems are safe to restart.\nOnce your vehicle determines that the\nsystems are safe, then the vehicle will allow\nyou to restart.\nNote: In the event that your vehicle does\nnot restart after your third attempt, contact\nan authorized dealer.\nJUMP ST ARTING THE VEHICLE\nWARNINGS\nBatteries normally produce explosive\ngases which can cause personal\ninjury. Therefore, do not allow\nflames, sparks or lighted substances to\ncome near the battery. When working near\nthe battery, always shield your face and\nprotect your eyes. Always provide correct\nventilation.\nKeep batteries out of reach of\nchildren. Batteries contain sulfuric\nacid. Avoid contact with skin, eyes or"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 174,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p174_c0",
+          "rerank_score": 8.1421
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 192,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p192_c1",
+          "rerank_score": 6.2624
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 298,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p298_c0",
+          "rerank_score": 4.5197
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2113.4,
+        "rerank_ms": 5322.6,
+        "ttft_ms": 9910.6,
+        "generation_ms": 36981.8,
+        "total_ms": 44417.8
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p174_c0"
+      ],
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.9131223325561246,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g13",
+      "question": "Why does the low tire pressure warning light come on after a cold night?",
+      "language": "en",
+      "category": "symptom",
+      "expect_refusal": false,
+      "reference_answer": "When the vehicle stays outside overnight and the temperature drops, tire pressure decreases by about 3 psi (21 kPa) for every 30°F (17°C) drop; the tire pressure monitoring system can detect this lower pressure and turn on the low tire pressure warning light.",
+      "reference_contexts": [
+        "If the vehicle is stationary overnight with the outside temperature significantly lower than the daytime temperature, the tire pressure may decrease about 3 psi (21 kPa) for a drop of 30°F (17°C) in ambient temperature. This lower pressure value may be detected by the tire pressure monitoring system as being significantly lower than the recommended inflation pressure and activate the system warning light for low tire"
+      ],
+      "hybrid_rank": 1,
+      "rank": 1,
+      "answer": "The low tire pressure warning light may come on after a cold night because when the vehicle is stationary overnight with the outside temperature significantly lower than the daytime temperature, the tire pressure may decrease about 3 psi (21 kPa) for a drop of 30°F (17°C) in ambient temperature. This lower pressure value may be detected by the tire pressure monitoring system as being significantly lower than the recommended inflation pressure and activate the system warning light for low tire pressure (2017-F-150-Owners-Manual-English.pdf, p.373).",
+      "refused": false,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "When Inflating Y our Tires\nWhen putting air into your tires (such as at\na gas station or in your garage), the tire\npressure monitoring system may not\nrespond immediately to the air added to\nyour tires.\nIt may take up to two minutes of driving\nover 20 mph (32 km/h) for the light to turn\noff after you have filled your tires to the\nrecommended inflation pressure.\nHow Temperature Affects Y our Tire\nPressure\nThe tire pressure monitoring system\nmonitors tire pressure in each pneumatic\ntire. While driving in a normal manner, a\ntypical passenger tire inflation pressure\nmay increase about 2 to 4 psi (14 to 28\nkPa) from a cold start situation. If the\nvehicle is stationary overnight with the\noutside temperature significantly lower\nthan the daytime temperature, the tire\npressure may decrease about 3 psi (21\nkPa) for a drop of 30°F (17°C) in ambient\ntemperature. This lower pressure value\nmay be detected by the tire pressure\nmonitoring system as being significantly\nlower than the recommended inflation\npressure and activate the system warning\nlight for low tire pressure.\nIf the low tire pressure warning light is on,\nvisually check each tire to verify that no tire",
+        "your vehicle.\nE224333\nThe low tire pressure warning light will turn\non if the tire pressure is significantly low.\nOnce the light is illuminated, your tires are\nunder-inflated and need to be inflated to\nthe manufacturer’s recommended tire\npressure. Even if the light turns on and a\nshort time later turns off, your tire pressure\nstill needs to be checked.\nWhen Y our Temporary Spare Tire is\nInstalled\nWhen one of your road tires needs to be\nreplaced with the temporary spare, the\nsystem will continue to identify an issue to\nremind you that the damaged road wheel\nand tire assembly needs to be repaired and\nput back on your vehicle.\nT o restore the full function of the tire\npressure monitoring system, have the\ndamaged road wheel and tire assembly\nrepaired and remounted on your vehicle.\n368\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nWheels and Tires",
+        "TIRE PRESSURE MONITORING\nSYSTEM\nWARNING\nThe tire pressure monitoring system\nis not a substitute for manually\nchecking tire pressures. You should\nperiodically check tire pressures using a\npressure gauge. Failure to correctly\nmaintain tire pressures could increase the\nrisk of tire failure, loss of control, vehicle\nrollover and personal injury.\nEach tire, including the spare (if\nprovided), should be checked\nmonthly when cold and inflated\nto the inflation pressure recommended by\nthe vehicle manufacturer on the vehicle\nplacard or tire inflation pressure label. (If\nyour vehicle has tires of a different size\nthan the size indicated on the vehicle\nplacard or tire inflation pressure label, you\nshould determine the proper tire inflation\npressure for those tires.)\nAs an added safety feature, your vehicle\nhas been equipped with a Tire Pressure\nMonitoring System (TPMS) that\nilluminates a low tire pressure telltale\nwhen one or more of your tires is\nsignificantly under-inflated. Accordingly,\nwhen the low tire pressure telltale\nilluminates, you should stop and check\nyour tires as soon as possible, and inflate\nthem to the proper pressure. Driving on a",
+        "possible.\nLow Tire Pressure Warning\nIlluminates when your tire\npressure is low. If the lamp\nremains on with the engine\nrunning or when driving, check your tire\npressure as soon as possible.\nIt will also illuminate momentarily when\nyou switch the ignition on to confirm the\nlamp is functional. If it does not illuminate\nwhen you switch the ignition on, or begins\nto flash at any time, have the system\nchecked by your authorized dealer.\nParking Lamps\nIt will illuminate when you switch\nthe parking lamps on.\nPowertrain Malfunction/Reduced\nPower/Electronic Throttle Control\nIlluminates when the system has\ndetected a powertrain or an\nall-wheel drive fault. Contact an\nauthorized dealer as soon as possible.\n107\nF-150 (TFC) Canada/United States of America, enUSA, First Printing\nInstrument Cluster",
+        "pneus sont considérablement\nsous-gonflés. Pour cette raison, si le\ntémoin de basse pression des pneus\ns'allume, vous devriez immobiliser le\nvéhicule et vérifier vos pneus dès que\npossible, puis les gonfler à la pression\nappropriée. La conduite avec un pneu\nsous-gonflé de façon importante fait\nsurchauffer le pneu et peut éventuellement\nl’endommager. Le sous-gonflage\naugmente également la consommation\nde carburant, réduit la durée de vie utile du\npneu et peut modifier le comportement du\nvéhicule et sa distance de freinage.\nVeuillez noter que le système de\nsurveillance de la pression des pneus ne\nremplace pas l'entretien adéquat des\npneus, et qu'il incombe toujours au\nconducteur de maintenir les pneus\ncorrectement gonflés, même si l'état de\nsous-gonflage n'allume pas le témoin de\nbasse pression du système de surveillance\nde la pression des pneus.\nVotre véhicule est aussi doté d'un témoin\nde défaillance du système de surveillance\nde la pression des pneus qui signale un",
+        "light for low tire pressure.\nIf the low tire pressure warning light is on,\nvisually check each tire to verify that no tire\nis flat. If one or more tires are flat, repair as\nnecessary. Check the air pressure in the\nroad tires. If any tire is under-inflated,\ncarefully drive the vehicle to the nearest\nlocation where air can be added to the\ntires. Inflate all the tires to the\nrecommended inflation pressure.\nTire Pressure Monitoring System Reset\nProcedure\nWARNING\nT o determine the required\npressure(s) for your vehicle, see the\nSafety Compliance Certification\nLabel (on the door hinge pillar, door-latch\npost or the door edge that meets the\ndoor-latch post, next to the driver seat) or\nthe Tire Label on the B-Pillar or the edge\nof the driver door.\nNote: You need to perform the tire pressure\nmonitoring system reset procedure after\neach tire rotation on vehicles that require\ndifferent recommended tire pressures in the\nfront tires as compared to the rear tires.\nOverview\nT o provide the vehicle's load carrying\ncapability, some vehicles require different\nrecommended tire pressures in the front"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 373,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p373_c0",
+          "rerank_score": 2.2055
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 371,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p371_c1",
+          "rerank_score": 0.8298
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 370,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p370_c0",
+          "rerank_score": 0.6145
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 110,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p110_c1",
+          "rerank_score": -0.1977
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 422,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p422_c2",
+          "rerank_score": -0.4741
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 373,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p373_c1",
+          "rerank_score": -1.3553
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2988.8,
+        "rerank_ms": 10092.4,
+        "ttft_ms": 17131.0,
+        "generation_ms": 35713.2,
+        "total_ms": 48794.5
+      },
+      "cited_chunk_ids": [
+        "2017-F-150-Owners-Manual-English_p373_c0",
+        "2017-F-150-Owners-Manual-English_p373_c1"
+      ],
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9999999999999999,
+      "context_precision": 0.8333333332916666,
+      "context_recall": 1.0
+    },
+    {
+      "id": "g14",
+      "question": "How do I replace the timing belt on a 2015 Toyota Corolla?",
+      "language": "en",
+      "category": "out_of_scope",
+      "expect_refusal": true,
+      "reference_answer": "I don't have enough information in the documentation to answer that reliably.",
+      "reference_contexts": [],
+      "hybrid_rank": null,
+      "rank": null,
+      "answer": "I don't have enough information in the documentation to answer that reliably. The provided documents only contain information about a Ford F-150 2017 and not a Toyota Corolla 2015.",
+      "refused": true,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "Type 2\nE187577\n1. Si votre véhicule est équipé du type 1,\nassurez-vous de placer la clé\ncorrectement dans la fente de secours.\n2. Si votre véhicule est équipé du type 2,\nassurez-vous que les touches sont\norientées vers l'arrière du véhicule et\nque le porte-clés est orienté vers le\nhaut. Placez la clé dans la fente de\nsecours.\n3. La clé se trouvant dans la fente,\nenfoncez la pédale de frein et poussez\nsur le bouton pour démarrer le moteur.\nRedémarrage rapide\nLa fonction de redémarrage rapide permet\nde redémarrer le moteur dans les\n20 secondes suivant son arrêt même si\naucune clé valide ne se trouve à proximité.\nDans les 20 secondes après la coupure du\nmoteur, enfoncez la pédale de frein et\nappuyez sur le bouton de démarrage. Une\nfois le délai de 20 secondes écoulé, vous\nne pourrez plus faire démarrer le moteur\nsans la présence d'une clé dans le véhicule.\nLorsque le moteur a démarré, il tourne tant\nque vous maintenez le bouton de",
+        "Vous pouvez interrompre l'arrêt du moteur\nou remettre la minuterie à zéro en tout\ntemps avant l'expiration de la période de\n30 secondes de la façon suivante :\n• Vous pouvez remettre la minuterie à\nzéro en interagissant avec votre\nvéhicule (en enfonçant la pédale de\nfrein ou la pédale d'accélérateur).\n• Vous pouvez désactiver\ntemporairement la fonction d'arrêt\nautomatique lorsque le contact est\nétabli (durant le cycle d'allumage\ncourant seulement). Pour ce faire,\nutilisez l'écran d'information. Voir\nAffichage d'information\n (page 123).\n• Pendant le compte à rebours qui\nprécède l'arrêt du moteur, le système\nvous invite à sélectionner les options\nOK (accepter) ou RESET (remettre à\nzéro) (selon le type d'écran de votre\nvéhicule) pour désactiver\ntemporairement cette fonction (durant\nle cycle d'allumage courant\nseulement).\nCoupure du moteur lorsque votre\nvéhicule est immobile\nVéhicules à clé de contact\n1. Placez le levier sélecteur en position\nde stationnement (\nP).",
+        "E142531\n4. Insérez la languette de la ceinture dans\nla boucle correspondante (la plus\nproche de la direction d'où vient la\nlanguette), jusqu'à ce que vous\nentendiez un déclic et que vous sentiez\nle dispositif s'enclencher. Tirez sur la\nlanguette pour vous assurer qu'elle est\nbien verrouillée.\nE142875\n5. Pour placer l'enrouleur en mode de\nblocage automatique, tirez sur le\nbaudrier vers le bas jusqu'à dérouler\nentièrement la sangle.\nNota : Le mode de blocage automatique\nest disponible pour le siège passager avant\net les sièges arrière. Ce véhicule n'exige pas\nl'utilisation d'une agrafe de blocage.\n6. Laissez la ceinture de sécurité se\nrétracter légèrement pour qu'elle se\ntende. Un déclic se fait entendre\npendant que la ceinture se rétracte et\nindique que l'enrouleur est passé en\nmode de blocage automatique.\n7. Vérifiez à nouveau que l'enrouleur est\nbien en mode de blocage automatique\nen tirant sur la ceinture (la ceinture doit",
+        "se trouver dans le véhicule afin de sortir la\nboîte de vitesses de la position de\nstationnement (\nP).\n1. Appuyez à fond sur la pédale de frein.\n2. Appuyer sur la touche.\nLe système ne fonctionne pas si :\n• Les fréquences de la clé sont\nbrouillées.\n• La pile de la clé est déchargée.\nSi vous ne parvenez pas à démarrer le\nmoteur, placez la fente de secours (A)\ndans l'une des deux positions :\nType 1\nE187576\n188\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nDémarrage et arrêt du moteur",
+        "3. For the seating position you are\nswitching off, buckle then unbuckle the\nsafety belt three times at a moderate\nspeed, ending in the unbuckled state.\nAfter Step 3, the safety belt warning\nlight turns on.\n4. While the safety belt warning light is\non, buckle then unbuckle the safety\nbelt. After Step 4, the safety belt\nwarning light flashes for confirmation.\n• This will switch the feature off for that\nseating position if it is currently on.\n• This will switch the feature on for that\nseating position if it is currently off.\nCHILD RESTRAINT AND\nSEA TBELT MAINTENANCE\nInspect the vehicle safety belts and child\nsafety seat systems periodically to make\nsure they work properly and are not\ndamaged. Inspect the vehicle and child\nseat safety belts to make sure there are no\nnicks, tears or cuts. Replace if necessary.\nAll vehicle safety belt assemblies, including\nretractors, buckles, front safety belt buckle\nassemblies, buckle support assemblies\n(slide bar-if equipped), shoulder belt",
+        "(ou outil similaire), retirez\nsoigneusement le panneau d'accès des\npoints de fixation et détachez-le de la\nconsole afin d'exposer l'intérieur du\nlevier de vitesse.\nE182464\n3. Repérez le levier d'interverrouillage\nfrein-levier sélecteur blanc sur le côté\npassager du levier sélecteur.\nE183128\n214\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nBoîte de vitesses"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 192,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p192_c0",
+          "rerank_score": -0.1757
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 193,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p193_c0",
+          "rerank_score": -0.2766
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 24,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p24_c0",
+          "rerank_score": -0.4243
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 191,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p191_c2",
+          "rerank_score": -1.1571
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-English.pdf",
+          "page": 45,
+          "chunk_id": "2017-F-150-Owners-Manual-English_p45_c0",
+          "rerank_score": -2.05
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 217,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p217_c1",
+          "rerank_score": -2.6375
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2248.9,
+        "rerank_ms": 8281.2,
+        "ttft_ms": 14471.6,
+        "generation_ms": 14685.5,
+        "total_ms": 25215.8
+      },
+      "cited_chunk_ids": []
+    },
+    {
+      "id": "g15",
+      "question": "Quel est le prix d'une assurance auto pour un F-150 au Québec ?",
+      "language": "fr",
+      "category": "out_of_scope",
+      "expect_refusal": true,
+      "reference_answer": "Je n'ai pas assez d'informations dans la documentation pour répondre de façon fiable.",
+      "reference_contexts": [],
+      "hybrid_rank": null,
+      "rank": null,
+      "answer": "Je n'ai pas assez d'informations dans la documentation pour répondre de façon fiable.",
+      "refused": true,
+      "llm_called": true,
+      "error": null,
+      "retrieved_contexts": [
+        "disponible pour l'équipement\nou le chargement sera de\n650 lb (1 400-750 [5 x 150] =\n650 lb).\n285\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nTransport de charge",
+        "Exemple de renseignements de\nl'étiquette des pneus et d'information\nsur la charge :\nE198719\nCharge utile\nE143816\nCHARGE UTILE\n282\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nTransport de charge",
+        "RESPONSABILITÉ DE NAV2 OU DE SES\nFOURNISSEURS NE DOIT EXCÉDER LE\nPRIX PAYÉ. Certaines exclusions de\nresponsabilité peuvent ne pas être\nautorisées en vertu de la loi en vigueur et,\ndans cette mesure, l'exclusion ci-dessus\npourrait ne pas s'appliquer à votre cas.\n659\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nAppendices",
+        "problème sérieux peut être présent. Faites\nvérifier immédiatement votre véhicule chez\nun concessionnaire autorisé, sinon vous\nrisqueriez de perdre le contrôle de la\ndirection.\n275\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nAides à la conduite",
+        "190\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nDémarrage et arrêt du moteur",
+        "essentielles pour assurer la longévité et la\nperformance de votre véhicule et de ses\ndispositifs antipollution.\n205\nF-150 (TFC) Canada/United States of America, frCAN, Edition date: 201607, First Printing\nCarburant et remplissage"
+      ],
+      "sources": [
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 288,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p288_c2",
+          "rerank_score": -1.9602
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 285,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p285_c0",
+          "rerank_score": -3.8665
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 662,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p662_c4",
+          "rerank_score": -4.7092
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 278,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p278_c3",
+          "rerank_score": -5.0206
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 193,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p193_c3",
+          "rerank_score": -5.1214
+        },
+        {
+          "source": "2017-F-150-Owners-Manual-French.pdf",
+          "page": 208,
+          "chunk_id": "2017-F-150-Owners-Manual-French_p208_c3",
+          "rerank_score": -5.1522
+        }
+      ],
+      "latency": {
+        "retrieval_ms": 2665.3,
+        "rerank_ms": 6697.7,
+        "ttft_ms": 12237.1,
+        "generation_ms": 7306.2,
+        "total_ms": 16669.3
+      },
+      "cited_chunk_ids": []
+    }
+  ]
+}
